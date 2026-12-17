@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Two centuries of learning to read · Tideline Learning Studio</title>
-<meta name="description" content="An interactive data story about the share of the world's adults who can read, from 1820 to 2016, using Our World in Data's literacy estimates.">
+<meta name="description" content="An interactive data story about the share of the world's adults who can read, from 1820 to 2024, using Our World in Data's literacy estimates.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,7 +31,7 @@
   <header class="intro">
     <span class="tl-label">Data story · World history</span>
     <h1 class="tl-h1">Two centuries of learning to read</h1>
-    <p class="tl-lead">In <span data-y="World|1820">1820</span>, reading was a skill for a small minority of the world's adults. By <span data-y="World|2016">2016</span>, most adults could read. Scroll to see how that happened, and how differently it happened from place to place.</p>
+    <p class="tl-lead">In <span data-y="World|1820">1820</span>, reading was a skill for a small minority of the world's adults. By <span data-y="World|2024">2024</span>, most adults could read. Scroll to see how that happened, and how differently it happened from place to place.</p>
     <hr class="tl-accent-rule">
     <p class="tl-small intro__how">Scroll or press Tab to move through 5 steps. The chart stays on screen and changes with each step. Every step has a Show table button with the numbers behind the chart.</p>
   </header>
@@ -40,7 +40,7 @@
     <figure class="scrolly__figure" id="figure">
       <div class="chart" id="chart">
         <svg id="chart-svg" role="img" aria-labelledby="chart-title chart-summary" focusable="false">
-          <title id="chart-title">Line chart: share of adults who can read, 1820 to 2016</title>
+          <title id="chart-title">Line chart: share of adults who can read, 1820 to 2024</title>
         </svg>
       </div>
       <figcaption class="chart__caption">
@@ -56,7 +56,7 @@
           <span class="tl-label">Step 1 of 5 · The starting point</span>
           <p class="big-number" aria-hidden="true"><span data-v="World|1820">12%</span></p>
           <p class="step__lead">In <span data-y="World|1820">1820</span>, about <span data-v="World|1820">12%</span> of the world's adults could read and write.</p>
-          <p>That's roughly <span data-v="World|1820" data-fmt="n">12</span> people in every 100. Reading was a skill for a small minority, mostly in a few parts of Europe and North America.</p>
+          <p>That's roughly <span data-v="World|1820" data-fmt="n">12</span> people in every 100. Reading was a skill for a small minority.</p>
           <p class="step__summary"><strong>Chart summary:</strong> <span class="summary-text"></span></p>
           <button class="tl-btn tl-btn--secondary tl-btn--sm" type="button" data-table="1">Show table</button>
         </div>
@@ -75,14 +75,14 @@
 
       <li class="step" data-step="3" id="step-3">
         <div class="step__card">
-          <span class="tl-label">Step 3 of 5 · <span data-y="World|1900">1900</span> to <span data-y="World|2016">2016</span></span>
-          <p class="step__lead">In the 1900s, the line turns sharply upward.</p>
-          <p>As more countries built public school systems, the share rose from <span data-v="World|1900">21%</span> in <span data-y="World|1900">1900</span> to <span data-v="World|1910">26%</span> in <span data-y="World|1910">1910</span>. By <span data-y="World|1950">1950</span>, <span data-v="World|1950">56%</span> of adults could read: the first estimate above half.</p>
-          <p>In <span data-y="World|2016">2016</span>, the latest year in this data, the figure was <span data-v="World|2016">86%</span>.</p>
+          <span class="tl-label">Step 3 of 5 · <span data-y="World|1900">1900</span> to <span data-y="World|2024">2024</span></span>
+          <p class="step__lead">In the 1900s, the line turns upward, with one bump along the way.</p>
+          <p>As more countries built public school systems, the share rose from <span data-v="World|1900">21%</span> in <span data-y="World|1900">1900</span> to <span data-v="World|1910">26%</span> in <span data-y="World|1910">1910</span> and <span data-v="World|1940">42%</span> in <span data-y="World|1940">1940</span>.</p>
           <aside class="tl-callout tl-callout--tip step__callout">
-            <span class="tl-callout__title">Read with care</span>
-            <p>Estimates up to <span data-y="World|1940">1940</span> come from one study, and from <span data-y="World|1950">1950</span> on from UNESCO. Part of the jump between <span data-y="World|1940">1940</span> and <span data-y="World|1950">1950</span> may come from the change of source.</p>
+            <span class="tl-callout__title">Why the dip in <span data-y="World|1950">1950</span>?</span>
+            <p>People didn't forget how to read. Older estimates often counted anyone who could sign their name. The <span data-y="World|1950">1950</span> figure, <span data-v="World|1950">36%</span>, comes from UNESCO's first worldwide count, based mostly on national censuses. The dip mostly shows a change in how literacy was measured.</p>
           </aside>
+          <p>By <span data-y="World|1975">1975</span>, <span data-v="World|1975">65%</span> of adults could read: the first estimate above half. In <span data-y="World|2024">2024</span>, the latest year in this data, the figure was <span data-v="World|2024">88%</span>.</p>
           <p class="step__summary"><strong>Chart summary:</strong> <span class="summary-text"></span></p>
           <button class="tl-btn tl-btn--secondary tl-btn--sm" type="button" data-table="3">Show table</button>
         </div>
@@ -92,8 +92,8 @@
         <div class="step__card">
           <span class="tl-label">Step 4 of 5 · Different starting points</span>
           <p class="step__lead">The world average hides very different stories.</p>
-          <p>In <span data-y="Mexico|1900">1900</span>, <span data-v="United States|1900">89%</span> of adults in the United States could read, compared with <span data-v="Mexico|1900">24%</span> in Mexico and <span data-v="Haiti|1900">8%</span> in Haiti.</p>
-          <p>Mexico closed most of that gap: by <span data-y="Mexico|2015">2015</span>, <span data-v="Mexico|2015">95%</span> of its adults could read. Haiti's climb started later and is still under way, at <span data-v="Haiti|2015">61%</span> in <span data-y="Haiti|2015">2015</span>.</p>
+          <p>Around 1900, about half of adults in Italy could read: <span data-v="Italy|1901">52%</span> in <span data-y="Italy|1901">1901</span>. In Mexico it was <span data-v="Mexico|1900">22%</span> in <span data-y="Mexico|1900">1900</span>, and in India <span data-v="India|1901">6%</span> in <span data-y="India|1901">1901</span>.</p>
+          <p>Italy reached <span data-v="Italy|2019">99%</span> by <span data-y="Italy|2019">2019</span>. Mexico closed most of the gap, reaching <span data-v="Mexico|2024">96%</span> in <span data-y="Mexico|2024">2024</span>. India started lowest and made most of its gains after <span data-y="India|1950">1950</span>, when the figure was <span data-v="India|1950">18%</span>. By <span data-y="India|2024">2024</span> it was <span data-v="India|2024">78%</span>.</p>
           <p class="step__summary"><strong>Chart summary:</strong> <span class="summary-text"></span></p>
           <button class="tl-btn tl-btn--secondary tl-btn--sm" type="button" data-table="4">Show table</button>
         </div>
@@ -125,12 +125,12 @@
   <section class="about" id="about" aria-labelledby="about-h">
     <div class="about__inner">
       <h2 class="tl-h2" id="about-h">About the data</h2>
-      <p>The world line uses Our World in Data's global literacy series. It's built from OECD estimates for <span data-y="World|1820">1820</span> to <span data-y="World|1940">1940</span> and from UNESCO reports after that. Country lines use Our World in Data's cross-country series, which combines World Bank (UNESCO Institute for Statistics), CIA World Factbook, OxLAD, US National Center for Education Statistics and other historical estimates.</p>
-      <p>Literacy here means the share of people aged 15 and older who can read and write. Countries measure this in different ways, often by asking people whether they can read, so small year-to-year changes shouldn't be over-read.</p>
-      <p>The latest values in this copy of the data are for <span data-y="World|2016">2016</span> (world) and <span data-y="Mexico|2015">2015</span> (countries).</p>
+      <p>The world line and the country lines all come from Our World in Data's “Literacy rate” dataset, last updated by Our World in Data on 12 May 2026. It joins several sources: an OECD study of global well-being since <span data-y="World|1820">1820</span> for the early world estimates, UNESCO's mid-century surveys for around <span data-y="World|1950">1950</span>, and the UNESCO Institute for Statistics for recent years.</p>
+      <p>Literacy here means the share of people aged 15 and older who can read and write a short, simple sentence about everyday life. Definitions have changed over time and countries measure it in different ways, often by asking people whether they can read. Compare historical and recent figures with care, and don't over-read small year-to-year changes.</p>
+      <p>The latest values in this data are for <span data-y="World|2024">2024</span>.</p>
       <div class="tl-callout">
         <span class="tl-callout__title">Source and license</span>
-        <p>Data: Our World in Data, “Global literacy since 1800 (OWID based on OECD &amp; UNESCO (2019))” and “Cross-country literacy rates (World Bank, CIA World Factbook, and other sources)”, from the <a href="https://github.com/owid/owid-datasets">owid/owid-datasets</a> repository. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. See <a href="https://ourworldindata.org/literacy">ourworldindata.org/literacy</a>.</p>
+        <p>Data: Our World in Data, “<a href="https://ourworldindata.org/grapher/cross-country-literacy-rates">Literacy rate</a>”, based on UNESCO and other sources, with major processing by Our World in Data. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. See <a href="https://ourworldindata.org/literacy">ourworldindata.org/literacy</a>.</p>
         <p><a href="data/literacy.csv" download>Download the CSV used on this page</a></p>
       </div>
     </div>

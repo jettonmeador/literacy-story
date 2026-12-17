@@ -24,7 +24,7 @@ const find = (entity, year) => rows.find(r => r.entity === entity && r.year === 
 
 // Non-data numbers: axis ticks, "Step n of 5", "15+", "up to 3", "20 years", "in every 100", "1 decimal", "4.0" license.
 const ALLOWED = new Set(['0', '25', '50', '75', '100', '1', '2', '3', '4', '5', '15', '20', '1850', '4.0',
-  '1800', '2019', // in the source’s dataset title, "Global literacy since 1800 (... UNESCO (2019))"
+  '2026', // the dataset's update date, "12 May 2026" (12 is already allowed as a CSV value)
   String(new Set(rows.filter(r => r.series === 'country').map(r => r.entity)).size), // "N countries and territories to choose from"
 ]);
 
@@ -76,7 +76,7 @@ const ALLOWED = new Set(['0', '25', '50', '75', '100', '1', '2', '3', '4', '5', 
   const years = new Set(rows.map(r => String(r.year)));
   const keys = [...shown.keys()];
   const rounded = new Set(keys.map(k => { const [e, y] = k.split('|'); const r = find(e, +y); return r ? String(Math.round(r.value)) : null; }));
-  const tokens = bodyText.replace(/\d+ estimates?, \d{4}(–\d{4})?/g, '').match(/\d+(?:\.\d+)?/g) || [];
+  const tokens = bodyText.replace(/\d+ estimates?, \d{4}(–\d{4})?/g, '').replace(/\b\d{4}s\b/g, '').match(/\d+(?:\.\d+)?/g) || [];
   tokens.forEach(tok => { if (!ALLOWED.has(tok) && !years.has(tok) && !rounded.has(tok)) problems.push(`page text: number "${tok}" is not traced to the CSV`); });
 
   const table = keys.map(k => { const [e, y] = k.split('|'); return { k, r: find(e, +y) }; })
@@ -89,7 +89,7 @@ const ALLOWED = new Set(['0', '25', '50', '75', '100', '1', '2', '3', '4', '5', 
     md += `| ${r.entity}, ${r.year}: ${Math.round(r.value)}% | ${r.line} | \`${r.raw}\` | ${[...shown.get(r.entity + '|' + r.year)].join(', ')} |\n`;
   });
   md += '\nThe Show table dialogs list every row for the places in that chart state. In step 5 the numbers depend on which countries a learner picks; they are read from the same CSV at run time.\n\n' +
-    'Numbers that are not data: axis ticks (0% to 100%, and 1850 as a year tick), “Step n of 5”, “up to 3 countries”, “adults (15+)”, “more than 20 years apart”, “in every 100”, “1 decimal place”, “CC BY 4.0”, the source’s dataset title (“since 1800”, “(2019)”), and the count of countries and territories in the explore list, which is the number of distinct country names in the CSV.\n';
+    'Numbers that are not data: axis ticks (0% to 100%, and 1850 as a year tick), “Step n of 5”, “up to 3 countries”, “adults (15+)”, “more than 20 years apart”, “in every 100”, “1 decimal place”, “CC BY 4.0”, the dataset’s update date (“12 May 2026”), centuries (“the 1800s”, “the 1900s”), and the count of countries and territories in the explore list, which is the number of distinct country names in the CSV.\n';
   console.log(md);
   if (process.argv.includes('--write')) fs.writeFileSync(path.join(root, 'data', 'NUMBERS.md'), md);
   if (problems.length) { console.log('PROBLEMS:\n' + problems.join('\n')); process.exit(1); }

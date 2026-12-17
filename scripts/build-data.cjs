@@ -1,27 +1,24 @@
 #!/usr/bin/env node
 /*
-  Build the story's data from the two Our World in Data source files.
+  Build the story's data from Our World in Data's literacy rate file.
 
     node scripts/build-data.cjs
 
-  Reads   data/source/owid-global-literacy-since-1800.csv     (world series)
-          data/source/owid-cross-country-literacy-rates.csv   (country series)
+  Reads   data/source/owid-literacy-rate.csv   (OWID "Literacy rate", world and countries)
   Writes  data/literacy.csv       the one tidy CSV the page uses
           data/literacy-csv.js    the same CSV text, wrapped so the page also
                                   works when opened straight from disk (file://)
 
-  What changes from the sources (nothing else does; values are copied as-is):
+  What changes from the source (nothing else does; values are copied as-is):
     - Keep years 1820 and later (the story starts in 1820).
-    - World: drop the 1800 row, which OWID notes is the 1820 value repeated.
-    - Countries: drop the "World" rows (the world line comes from the world
-      series) and the World Bank regional and income-group aggregates, so the
-      explore list holds only countries and territories.
+    - The "World" rows become the world series.
+    - Regional and income-group aggregates are dropped, so the explore list
+      holds only countries, territories and historical states.
 */
 const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
-const src = f => path.join(root, 'data', 'source', f);
 
 function parseCsv(text) {
   const rows = [];
@@ -46,32 +43,19 @@ function parseCsv(text) {
 }
 
 const AGGREGATES = new Set([
-  'World', 'Arab World', 'Caribbean small states', 'Central Europe and the Baltics',
-  'Early-demographic dividend', 'East Asia & Pacific', 'East Asia & Pacific (IDA & IBRD)',
-  'East Asia & Pacific (excluding high income)', 'Europe & Central Asia',
-  'Europe & Central Asia (IDA & IBRD)', 'Europe & Central Asia (excluding high income)',
-  'Fragile and conflict affected situations', 'Heavily indebted poor countries (HIPC)',
-  'IBRD only', 'IDA & IBRD total', 'IDA blend', 'IDA only', 'IDA total',
-  'Late-demographic dividend', 'Latin America & Caribbean',
-  'Latin America & Caribbean (IDA & IBRD)', 'Latin America & Caribbean (excluding high income)',
-  'Least developed countries: UN classification', 'Low income', 'Lower middle income',
-  'Middle East & North Africa', 'Middle East & North Africa (IDA & IBRD)',
-  'Middle East & North Africa (excluding high income)', 'Middle income', 'Other small states',
-  'Pacific island small states', 'Pre-demographic dividend', 'Small states', 'South Asia',
-  'South Asia (IDA & IBRD)', 'Sub-Saharan Africa', 'Sub-Saharan Africa (IDA & IBRD)',
-  'Sub-Saharan Africa (excluding high income)', 'Upper middle income',
+  'Central and Southern Asia (SDG)', 'Eastern and South-Eastern Asia (SDG)', 'Europe and Northern America (SDG)',
+  'Latin America and the Caribbean (SDG)', 'Northern Africa and Western Asia (SDG)',
+  'Oceania (excluding Australia and New Zealand) (SDG)', 'Sub-Saharan Africa (SDG)',
+  'High-income countries', 'Low-income countries', 'Lower-middle-income countries', 'Upper-middle-income countries',
+  'Western Europe (Buringh and van Zanden)',
 ]);
 
+const src = parseCsv(fs.readFileSync(path.join(root, 'data', 'source', 'owid-literacy-rate.csv'), 'utf8'));
+if (src[0].join(',') !== 'Entity,Code,Year,Literacy rate') throw new Error('Unexpected header: ' + src[0].join(','));
+const body = src.slice(1).filter(([e, , y]) => +y >= 1820 && !AGGREGATES.has(e));
 const out = [];
-const world = parseCsv(fs.readFileSync(src('owid-global-literacy-since-1800.csv'), 'utf8')).slice(1);
-for (const [entity, year, literate] of world) {
-  if (+year < 1820) continue;
-  out.push(['world', entity, +year, literate]);
-}
-const countries = parseCsv(fs.readFileSync(src('owid-cross-country-literacy-rates.csv'), 'utf8')).slice(1);
-const kept = countries.filter(([e, y]) => +y >= 1820 && !AGGREGATES.has(e));
-kept.sort((a, b) => a[0].localeCompare(b[0], 'en') || a[1] - b[1]);
-for (const [entity, year, value] of kept) out.push(['country', entity, +year, value]);
+body.filter(r => r[0] === 'World').sort((a, b) => a[2] - b[2]).forEach(([e, , y, v]) => out.push(['world', e, +y, v]));
+body.filter(r => r[0] !== 'World').sort((a, b) => a[0].localeCompare(b[0], 'en') || a[2] - b[2]).forEach(([e, , y, v]) => out.push(['country', e, +y, v]));
 
 const q = s => (/[",]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s);
 const csv = 'series,entity,year,literacy_rate_pct\n' + out.map(r => r.map(String).map(q).join(',')).join('\n') + '\n';

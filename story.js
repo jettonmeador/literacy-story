@@ -128,8 +128,13 @@
     }
     if (solid) el('path', { class: 'c-line', d: solid }, grp);
     if (gap) el('path', { class: 'c-line c-line--gap', d: gap }, grp);
+    // Dots mark each estimate; where yearly estimates crowd together they shrink so the line stays clean.
     const r = role === 'world' ? 3 : 2.5;
-    data.forEach(d => el('circle', { class: 'c-dot', cx: x(d.year), cy: y(d.value), r: data.length === 1 ? r + 1.5 : r }, grp));
+    data.forEach((d, i) => {
+      const near = Math.min(i > 0 ? x(d.year) - x(data[i - 1].year) : Infinity, i < data.length - 1 ? x(data[i + 1].year) - x(d.year) : Infinity);
+      const rr = data.length === 1 ? r + 1.5 : near < 7 ? r * 0.6 : r;
+      el('circle', { class: 'c-dot', cx: x(d.year), cy: y(d.value), r: rr }, grp);
+    });
     return grp;
   }
 
@@ -195,10 +200,14 @@
       const r = valueAt('World', n.year);
       const px = x(r.year), py = y(r.value);
       el('circle', { class: 'c-annot-ring', cx: px, cy: py, r: 6 }, g);
-      el('line', { class: 'c-annot-leader', x1: px + 4, y1: py + 5, x2: px + 10, y2: py + 14 }, g);
-      const t = el('text', { class: 'c-annot', x: px + 12, y: py + 24 }, g);
+      // Notes sit where the rising line leaves empty space: below-right, or above-left.
+      const left = n.pos === 'above-left';
+      const sx = left ? -1 : 1;
+      el('line', { class: 'c-annot-leader', x1: px + 4 * sx, y1: py + (left ? -5 : 5), x2: px + 10 * sx, y2: py + (left ? -14 : 14) }, g);
+      const tx = px + 12 * sx;
+      const t = el('text', { class: 'c-annot', x: tx, y: left ? py - 33 : py + 24, 'text-anchor': left ? 'end' : 'start' }, g);
       const a = el('tspan', { class: 'c-annot__year' }, t); a.textContent = r.year + ': ' + pct(r.value);
-      const b = el('tspan', { x: px + 12, dy: 15 }, t); b.textContent = n.text;
+      const b = el('tspan', { x: tx, dy: 15 }, t); b.textContent = n.text;
     });
   }
 
@@ -273,7 +282,7 @@
     return `${name} goes from ${pct(a.value)} in ${a.year} to ${pct(b.value)} in ${b.year}`;
   }
 
-  const explore = { picked: ['India'], highlight: 'India' };
+  const explore = { picked: ['Brazil'], highlight: 'Brazil' };
 
   const STEPS = {
     1: {
@@ -288,15 +297,15 @@
     },
     3: {
       state: () => ({ worldTo: last('World').year, labels: 'column',
-        annotations: [{ year: 1910, text: 'growth speeds up' }, { year: 1950, text: 'more than half' }] }),
-      summary: () => `The world line climbs from ${pct(W(1900).value)} in 1900 to ${pct(W(1950).value)} in 1950 and ${pct(last('World').value)} in ${last('World').year}.`,
+        annotations: [{ year: 1910, text: 'growth speeds up', pos: 'above-left' }, { year: 1950, text: 'new way of counting' }, { year: 1975, text: 'more than half' }] }),
+      summary: () => `The world line climbs from ${pct(W(1900).value)} in 1900 to ${pct(W(1940).value)} in 1940, dips to ${pct(W(1950).value)} in 1950 when the way of counting changes, then rises to ${pct(W(1975).value)} in 1975 and ${pct(last('World').value)} in ${last('World').year}.`,
       table: () => ({ title: `World, ${X0} to ${last('World').year}`, names: ['World'] }),
     },
     4: {
       state: () => ({ worldTo: last('World').year, labels: 'column', fadeCountries: true,
-        countries: [{ name: 'United States', role: 'other' }, { name: 'Haiti', role: 'other' }, { name: 'Mexico', role: 'highlight' }] }),
-      summary: () => `Next to the world line, the United States starts at ${pct(first('United States').value)} in ${first('United States').year} and reaches ${pct(last('United States').value)} by ${last('United States').year}, Mexico rises from ${pct(first('Mexico').value)} in ${first('Mexico').year} to ${pct(last('Mexico').value)} in ${last('Mexico').year}, and Haiti rises from ${pct(first('Haiti').value)} in ${first('Haiti').year} to ${pct(last('Haiti').value)} in ${last('Haiti').year}.`,
-      table: () => ({ title: 'Mexico, the United States and Haiti, with the world', names: ['Mexico', 'United States', 'Haiti', 'World'] }),
+        countries: [{ name: 'Italy', role: 'other' }, { name: 'India', role: 'other' }, { name: 'Mexico', role: 'highlight' }] }),
+      summary: () => `Next to the world line, ${['Italy', 'Mexico', 'India'].map(n => `${n} rises from ${pct(first(n).value)} in ${first(n).year} to ${pct(last(n).value)} in ${last(n).year}`).join(', ').replace(/, (India)/, ', and $1')}.`,
+      table: () => ({ title: 'Italy, Mexico and India, with the world', names: ['Italy', 'Mexico', 'India', 'World'] }),
     },
     5: {
       state: () => ({ worldTo: last('World').year, labels: 'column',

@@ -5,23 +5,24 @@ Percentages are shown rounded to whole numbers on the page and to 1 decimal plac
 
 | Shown on the page | CSV line | CSV row | Where |
 | --- | --- | --- | --- |
-| World, 1820: 12% | 2 | `world,World,1820,12.04668918` | About the data, step 1 text, step 2 text, step 1 chart, step 2 chart, step 5 chart, page text |
-| World, 1870: 19% | 3 | `world,World,1870,18.74055449` | step 2 text |
-| World, 1900: 21% | 6 | `world,World,1900,21.40425781` | step 2 text, step 3 text, step 2 chart, step 3 chart, page text |
-| World, 1910: 26% | 7 | `world,World,1910,26.44560193` | step 3 text, step 3 chart, page text |
-| World, 1940: 42% | 10 | `world,World,1940,41.87922436` | step 3 text, About the data |
-| World, 1950: 56% | 11 | `world,World,1950,56` | step 3 text, step 3 chart, page text |
-| World, 2016: 86% | 21 | `world,World,2016,86.24776` | About the data, step 3 text, step 3 chart, step 4 chart, step 5 chart, page text |
-| Haiti, 1900: 8% | 500 | `country,Haiti,1900,8` | step 4 text, step 4 chart, page text |
-| Haiti, 2015: 61% | 522 | `country,Haiti,2015,60.68935` | step 4 text, step 4 chart, page text |
-| India, 1981: 41% | 565 | `country,India,1981,40.763592` | step 5 chart, page text |
-| India, 2015: 72% | 570 | `country,India,2015,72.225304` | step 5 chart, page text |
-| Mexico, 1900: 24% | 719 | `country,Mexico,1900,24` | step 4 text, step 4 chart, page text |
-| Mexico, 2015: 95% | 743 | `country,Mexico,2015,94.545593` | step 4 text, About the data, step 4 chart, page text |
-| United States, 1870: 80% | 1186 | `country,United States,1870,80` | step 4 chart, page text |
-| United States, 1900: 89% | 1189 | `country,United States,1900,89.300003` | step 4 text |
-| United States, 2003: 99% | 1200 | `country,United States,2003,99` | step 4 chart, page text |
+| World, 1820: 12% | 2 | `world,World,1820,12.046689` | About the data, step 1 text, step 2 text, step 1 chart, step 2 chart, step 5 chart, page text |
+| World, 1870: 19% | 3 | `world,World,1870,18.740555` | step 2 text |
+| World, 1900: 21% | 6 | `world,World,1900,21.404259` | step 2 text, step 3 text, step 2 chart, step 3 chart, page text |
+| World, 1910: 26% | 7 | `world,World,1910,26.445602` | step 3 text, step 3 chart, page text |
+| World, 1940: 42% | 10 | `world,World,1940,41.879223` | step 3 text, step 3 chart, page text |
+| World, 1950: 36% | 11 | `world,World,1950,35.959377` | step 3 text, About the data, step 3 chart, page text |
+| World, 1975: 65% | 13 | `world,World,1975,65.42` | step 3 text, step 3 chart, page text |
+| World, 2024: 88% | 62 | `world,World,2024,87.74` | About the data, step 3 text, step 3 chart, step 4 chart, step 5 chart, page text |
+| Brazil, 1900: 35% | 199 | `country,Brazil,1900,34.7` | step 5 chart, page text |
+| Brazil, 2024: 95% | 224 | `country,Brazil,2024,94.74` | step 5 chart, page text |
+| India, 1901: 6% | 689 | `country,India,1901,6.2` | step 4 text, step 4 chart, page text |
+| India, 1950: 18% | 693 | `country,India,1950,17.5` | step 4 text |
+| India, 2024: 78% | 707 | `country,India,2024,78.16254` | step 4 text, step 4 chart, page text |
+| Italy, 1901: 52% | 757 | `country,Italy,1901,51.8` | step 4 text, step 4 chart, page text |
+| Italy, 2019: 99% | 765 | `country,Italy,2019,99.35` | step 4 text, step 4 chart, page text |
+| Mexico, 1900: 22% | 962 | `country,Mexico,1900,22.3` | step 4 text, step 4 chart, page text |
+| Mexico, 2024: 96% | 992 | `country,Mexico,2024,95.55` | step 4 text, step 4 chart, page text |
 
 The Show table dialogs list every row for the places in that chart state. In step 5 the numbers depend on which countries a learner picks; they are read from the same CSV at run time.
 
-Numbers that are not data: axis ticks (0% to 100%, and 1850 as a year tick), “Step n of 5”, “up to 3 countries”, “adults (15+)”, “more than 20 years apart”, “in every 100”, “1 decimal place”, “CC BY 4.0”, the source’s dataset title (“since 1800”, “(2019)”), and the count of countries and territories in the explore list, which is the number of distinct country names in the CSV.
+Numbers that are not data: axis ticks (0% to 100%, and 1850 as a year tick), “Step n of 5”, “up to 3 countries”, “adults (15+)”, “more than 20 years apart”, “in every 100”, “1 decimal place”, “CC BY 4.0”, the dataset’s update date (“12 May 2026”), centuries (“the 1800s”, “the 1900s”), and the count of countries and territories in the explore list, which is the number of distinct country names in the CSV.
