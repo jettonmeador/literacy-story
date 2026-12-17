@@ -5,21 +5,22 @@ Percentages are shown rounded to whole numbers on the page and to 1 decimal plac
 
 | Shown on the page | CSV line | CSV row | Where |
 | --- | --- | --- | --- |
-| World, 1820: 12% | 2 | `world,World,1820,12.046689` | About the data, step 1 text, step 2 text, step 1 chart, step 2 chart, step 5 chart, page text |
+| World, 1820: 12% | 2 | `world,World,1820,12.046689` | step 1 text, step 2 text, intro or About the data, For teachers, worksheet, step 1 chart, step 2 chart, step 5 chart, page text |
 | World, 1870: 19% | 3 | `world,World,1870,18.740555` | step 2 text |
-| World, 1900: 21% | 6 | `world,World,1900,21.404259` | step 2 text, step 3 text, step 2 chart, step 3 chart, page text |
+| World, 1900: 21% | 6 | `world,World,1900,21.404259` | step 2 text, step 3 text, For teachers, worksheet, step 2 chart, step 3 chart, page text |
 | World, 1910: 26% | 7 | `world,World,1910,26.445602` | step 3 text, step 3 chart, page text |
 | World, 1940: 42% | 10 | `world,World,1940,41.879223` | step 3 text, step 3 chart, page text |
-| World, 1950: 36% | 11 | `world,World,1950,35.959377` | step 3 text, About the data, step 3 chart, page text |
-| World, 1975: 65% | 13 | `world,World,1975,65.42` | step 3 text, step 3 chart, page text |
-| World, 2024: 88% | 62 | `world,World,2024,87.74` | About the data, step 3 text, step 3 chart, step 4 chart, step 5 chart, page text |
+| World, 1950: 36% | 11 | `world,World,1950,35.959377` | step 3 text, intro or About the data, For teachers, worksheet, step 3 chart, page text |
+| World, 1960: 42% | 12 | `world,World,1960,41.620377` | For teachers |
+| World, 1975: 65% | 13 | `world,World,1975,65.42` | step 3 text, For teachers, step 3 chart, page text |
+| World, 2024: 88% | 62 | `world,World,2024,87.74` | step 3 text, intro or About the data, For teachers, worksheet, step 3 chart, step 4 chart, step 5 chart, page text |
 | Brazil, 1900: 35% | 199 | `country,Brazil,1900,34.7` | step 5 chart, page text |
 | Brazil, 2024: 95% | 224 | `country,Brazil,2024,94.74` | step 5 chart, page text |
-| India, 1901: 6% | 689 | `country,India,1901,6.2` | step 4 text, step 4 chart, page text |
+| India, 1901: 6% | 689 | `country,India,1901,6.2` | step 4 text, For teachers, step 4 chart, page text |
 | India, 1950: 18% | 693 | `country,India,1950,17.5` | step 4 text |
 | India, 2024: 78% | 707 | `country,India,2024,78.16254` | step 4 text, step 4 chart, page text |
 | Italy, 1901: 52% | 757 | `country,Italy,1901,51.8` | step 4 text, step 4 chart, page text |
-| Italy, 2019: 99% | 765 | `country,Italy,2019,99.35` | step 4 text, step 4 chart, page text |
+| Italy, 2019: 99% | 765 | `country,Italy,2019,99.35` | step 4 text, worksheet, step 4 chart, page text |
 | Mexico, 1900: 22% | 962 | `country,Mexico,1900,22.3` | step 4 text, step 4 chart, page text |
 | Mexico, 2024: 96% | 992 | `country,Mexico,2024,95.55` | step 4 text, step 4 chart, page text |
 

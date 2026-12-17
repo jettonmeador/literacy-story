@@ -5,64 +5,11 @@
   'use strict';
 
   /* ---------------- Data ---------------- */
-  function parseCsv(text) {
-    const lines = text.split(/\r?\n/);
-    const rows = [];
-    for (let i = 1; i < lines.length; i++) {
-      const line = lines[i];
-      if (!line.trim()) continue;
-      const cells = [];
-      let cur = '', q = false;
-      for (let j = 0; j < line.length; j++) {
-        const c = line[j];
-        if (q) {
-          if (c === '"' && line[j + 1] === '"') { cur += '"'; j++; }
-          else if (c === '"') q = false;
-          else cur += c;
-        } else if (c === '"') q = true;
-        else if (c === ',') { cells.push(cur); cur = ''; }
-        else cur += c;
-      }
-      cells.push(cur);
-      // line: 1-based line number in the CSV file (header is line 1)
-      rows.push({ series: cells[0], entity: cells[1], year: +cells[2], value: +cells[3], line: i + 1 });
-    }
-    return rows;
-  }
-
-  const rows = parseCsv(window.LITERACY_CSV || '');
-  const WORLD = rows.filter(r => r.series === 'world').sort((a, b) => a.year - b.year);
-  const COUNTRIES = new Map();
-  rows.filter(r => r.series === 'country').forEach(r => {
-    if (!COUNTRIES.has(r.entity)) COUNTRIES.set(r.entity, []);
-    COUNTRIES.get(r.entity).push(r);
-  });
-  COUNTRIES.forEach(list => list.sort((a, b) => a.year - b.year));
-  const seriesOf = name => (name === 'World' ? WORLD : COUNTRIES.get(name) || []);
-  const valueAt = (name, year) => {
-    const r = seriesOf(name).find(d => d.year === year);
-    if (!r) throw new Error('No row for ' + name + ' ' + year);
-    return r;
-  };
-
-  const pct = v => Math.round(v) + '%';
-  const first = name => seriesOf(name)[0];
-  const last = name => { const s = seriesOf(name); return s[s.length - 1]; };
+  const L = window.Literacy;
+  const { WORLD, COUNTRIES, seriesOf, valueAt, first, last, pct } = L;
   const X0 = WORLD[0].year;
   const X1 = Math.max(last('World').year, ...[...COUNTRIES.values()].map(s => s[s.length - 1].year));
-
-  // Fill every number in the text from the CSV, so the page and the data can't drift apart.
-  document.querySelectorAll('[data-v]').forEach(el => {
-    const [name, year] = el.dataset.v.split('|');
-    const r = valueAt(name, +year);
-    const text = el.dataset.fmt === 'n' ? String(Math.round(r.value)) : pct(r.value);
-    if (el.textContent.trim() !== text) console.warn('Text value updated from CSV:', el.dataset.v, el.textContent, '->', text);
-    el.textContent = text;
-  });
-  document.querySelectorAll('[data-y]').forEach(el => {
-    const [name, year] = el.dataset.y.split('|');
-    el.textContent = String(valueAt(name, +year).year);
-  });
+  L.fill(document);
 
   /* ---------------- Motion ---------------- */
   const rootStyle = getComputedStyle(document.documentElement);
@@ -270,8 +217,51 @@
       requestAnimationFrame(() => requestAnimationFrame(() => { countryLayer.style.opacity = '1'; }));
     }
     drawnTo = state.worldTo;
+    // Points the pointer can inspect: everything drawn in this state.
+    hits = worldData.map(d => ({ d, name: 'World' }))
+      .concat(...(state.countries || []).map(c => seriesOf(c.name).filter(d => d.year >= X0).map(d => ({ d, name: c.name }))));
+    hideTip();
     void m;
   }
+
+  /* ---------------- Exact values on hover and tap ----------------
+     Pointer users see the value of the nearest dot. Keyboard and screen reader
+     users get the same values from each step's Show table button. */
+  let hits = [];
+  const tip = document.getElementById('chart-tip');
+  const tipRing = () => svg.querySelector('.c-tip-ring');
+  function hideTip() {
+    tip.hidden = true;
+    const r = tipRing(); if (r) r.remove();
+  }
+  function showTipAt(clientX, clientY) {
+    const box = svg.getBoundingClientRect();
+    const px = clientX - box.left, py = clientY - box.top;
+    let best = null, bestD = 28;
+    hits.forEach(h => {
+      const dx = dims.x(h.d.year) - px, dy = dims.y(h.d.value) - py;
+      const dist = Math.hypot(dx, dy);
+      if (dist < bestD) { best = h; bestD = dist; }
+    });
+    if (!best) { hideTip(); return; }
+    const cx = dims.x(best.d.year), cy = dims.y(best.d.value);
+    let ring = tipRing();
+    if (!ring) ring = el('circle', { class: 'c-tip-ring', r: 7 }, svg);
+    ring.setAttribute('cx', cx); ring.setAttribute('cy', cy);
+    tip.querySelector('.chart-tip__place').textContent = `${best.name}, ${best.d.year}`;
+    tip.querySelector('.chart-tip__value').textContent = `${L.pct1(best.d.value)} could read`;
+    tip.hidden = false;
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    const left = Math.max(0, Math.min(dims.w - tw, cx - tw / 2));
+    const top = cy - th - 14 < 0 ? cy + 14 : cy - th - 14;
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
+  svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') showTipAt(e.clientX, e.clientY); });
+  svg.addEventListener('pointerdown', e => showTipAt(e.clientX, e.clientY));
+  svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
+  document.addEventListener('pointerdown', e => { if (!svg.contains(e.target)) hideTip(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTip(); });
 
   /* ---------------- Steps ---------------- */
   const W = y => valueAt('World', y);
@@ -507,8 +497,29 @@
     });
   }
 
+  // The picks live in the page address, so a teacher can share a set comparison.
+  function writeHash() {
+    const parts = explore.picked.map(encodeURIComponent).join(',');
+    const hl = explore.highlight ? '&highlight=' + encodeURIComponent(explore.highlight) : '';
+    history.replaceState(null, '', '#explore=' + parts + hl);
+  }
+  function readHash() {
+    const m = location.hash.match(/^#explore=([^&]*)(?:&highlight=(.*))?$/);
+    if (!m) return false;
+    const picks = m[1].split(',').map(decodeURIComponent).filter(n => COUNTRIES.has(n));
+    explore.picked = [...new Set(picks)].slice(0, MAX);
+    const hl = m[2] ? decodeURIComponent(m[2]) : null;
+    explore.highlight = explore.picked.includes(hl) ? hl : explore.picked[0] || null;
+    return true;
+  }
+  function shareUrl() {
+    writeHash();
+    return location.href;
+  }
+
   function refreshExplore(message, refocus) {
     buildList(); buildPicked(); updateStatus(); updateSummaries();
+    if (active === 5 || location.hash.startsWith('#explore=')) writeHash();
     if (message) status.textContent = message + ' ' + status.textContent;
     if (active === 5) { render(STEPS[5].state(), false); liveSummary.textContent = STEPS[5].summary(); }
     if (refocus) { const b = picked.querySelector(refocus); if (b) b.focus(); }
@@ -551,16 +562,32 @@
   });
   list.addEventListener('focusin', e => { if (e.target.type === 'checkbox') { lastFocused = e.target.value; setRoving(lastFocused); } });
 
+  const copyBtn = document.getElementById('copy-link');
+  const copyStatus = document.getElementById('copy-status');
+  copyBtn.addEventListener('click', async () => {
+    const url = shareUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+      copyStatus.textContent = 'Link copied. Anyone who opens it sees these countries.';
+    } catch (e) {
+      copyStatus.textContent = 'Copy this link: ' + url;
+    }
+  });
+
   /* ---------------- Start ---------------- */
+  const sharedPicks = readHash();
   buildList(); buildPicked(); updateStatus(); updateSummaries();
   measure();
   setStep(1, { force: true, noAnimate: true });
   pickStep();
-  if (location.hash === '#explore') setStep(5);
+  if (location.hash === '#explore' || sharedPicks) {
+    document.getElementById('step-5').scrollIntoView({ block: 'start' });
+    setStep(5, { noAnimate: true });
+  }
   document.querySelector('.skip-link').addEventListener('click', () => {
     setTimeout(() => { setStep(5); document.getElementById('explore').focus({ preventScroll: true }); }, 0);
   });
 
   // For the automated tests.
-  window.__story = { setStep, explore, refreshExplore, addCountry, get active() { return active; } };
+  window.__story = { setStep, explore, refreshExplore, addCountry, showTipAt, get active() { return active; } };
 })();

@@ -37,7 +37,8 @@ const ALLOWED = new Set(['0', '25', '50', '75', '100', '1', '2', '3', '4', '5', 
 
   // 1. Text spans (filled from the CSV by story.js).
   const spans = await page.$$eval('[data-v],[data-y]', els => els.map(e => ({ key: e.dataset.v || e.dataset.y, kind: e.dataset.v ? 'value' : 'year', text: e.textContent, step: (e.closest('.step') || {}).dataset ? e.closest('.step').dataset.step : null })));
-  spans.forEach(s => add(s.key, s.step ? `step ${s.step} text` : 'About the data'));
+  spans.forEach(s => { if (s.step) add(s.key, `step ${s.step} text`); });
+  (await page.$$eval('.about [data-v], .about [data-y], .intro [data-v], .intro [data-y]', els => els.map(e => e.dataset.v || e.dataset.y))).forEach(k => add(k, 'intro or About the data'));
 
   // 2. Chart labels, annotations and summaries in each step state.
   const loose = [];
@@ -49,9 +50,21 @@ const ALLOWED = new Set(['0', '25', '50', '75', '100', '1', '2', '3', '4', '5', 
     }));
     [...t.svg, t.summary].forEach(s => loose.push({ where: `step ${n} chart`, text: s }));
   }
+  // Open the teacher answer key so its text is checked too.
+  await page.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; }));
+  const keySpans = await page.$$eval('.teachers [data-v], .teachers [data-y]', els => els.map(e => e.dataset.v || e.dataset.y));
+  keySpans.forEach(k => add(k, 'For teachers'));
   // Whole visible text of the page (catches any hard-coded number).
-  const bodyText = await page.evaluate(() => document.body.innerText);
+  let bodyText = await page.evaluate(() => document.body.innerText);
   loose.push({ where: 'page text', text: bodyText });
+
+  // The worksheet: every number must also trace to the CSV.
+  await page.goto('file://' + path.join(root, 'worksheet.html'));
+  const wsSpans = await page.$$eval('[data-v],[data-y]', els => els.map(e => e.dataset.v || e.dataset.y));
+  wsSpans.forEach(k => add(k, 'worksheet'));
+  const wsText = await page.evaluate(() => document.body.innerText);
+  loose.push({ where: 'worksheet text', text: wsText });
+  bodyText += '\n' + wsText;
   await browser.close();
 
   // Match loose numbers: "NN% in YYYY", "YYYY: NN%", "from NN% in YYYY".
