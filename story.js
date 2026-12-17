@@ -14,8 +14,8 @@
   /* ---------------- Motion ---------------- */
   const rootStyle = getComputedStyle(document.documentElement);
   function drawDuration() {
-    // --tl-duration-draw is 0ms when someone asks for reduced motion.
-    const ms = parseFloat(rootStyle.getPropertyValue('--tl-duration-draw')) || 0;
+    // --tl-duration-scene is 0ms when someone asks for reduced motion.
+    const ms = parseFloat(rootStyle.getPropertyValue('--tl-duration-scene')) || 0;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     return reduce ? 0 : ms;
   }
