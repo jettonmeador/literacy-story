@@ -303,7 +303,7 @@
     },
     4: {
       state: () => ({ worldTo: last('World').year, labels: 'column', fadeCountries: true,
-        countries: [{ name: 'Italy', role: 'other' }, { name: 'India', role: 'other' }, { name: 'Mexico', role: 'highlight' }] }),
+        countries: [{ name: 'Italy', role: 'other' }, { name: 'Mexico', role: 'other' }, { name: 'India', role: 'highlight' }] }),
       summary: () => `Next to the world line, ${['Italy', 'Mexico', 'India'].map(n => `${n} rises from ${pct(first(n).value)} in ${first(n).year} to ${pct(last(n).value)} in ${last(n).year}`).join(', ').replace(/, (India)/, ', and $1')}.`,
       table: () => ({ title: 'Italy, Mexico and India, with the world', names: ['Italy', 'Mexico', 'India', 'World'] }),
     },
