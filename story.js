@@ -1,0 +1,557 @@
+/* Two centuries of learning to read: scroll story and explore tool.
+   Plain JavaScript and SVG, no libraries. Every value comes from
+   data/literacy.csv (embedded as window.LITERACY_CSV by build-data.cjs). */
+(function () {
+  'use strict';
+
+  /* ---------------- Data ---------------- */
+  function parseCsv(text) {
+    const lines = text.split(/\r?\n/);
+    const rows = [];
+    for (let i = 1; i < lines.length; i++) {
+      const line = lines[i];
+      if (!line.trim()) continue;
+      const cells = [];
+      let cur = '', q = false;
+      for (let j = 0; j < line.length; j++) {
+        const c = line[j];
+        if (q) {
+          if (c === '"' && line[j + 1] === '"') { cur += '"'; j++; }
+          else if (c === '"') q = false;
+          else cur += c;
+        } else if (c === '"') q = true;
+        else if (c === ',') { cells.push(cur); cur = ''; }
+        else cur += c;
+      }
+      cells.push(cur);
+      // line: 1-based line number in the CSV file (header is line 1)
+      rows.push({ series: cells[0], entity: cells[1], year: +cells[2], value: +cells[3], line: i + 1 });
+    }
+    return rows;
+  }
+
+  const rows = parseCsv(window.LITERACY_CSV || '');
+  const WORLD = rows.filter(r => r.series === 'world').sort((a, b) => a.year - b.year);
+  const COUNTRIES = new Map();
+  rows.filter(r => r.series === 'country').forEach(r => {
+    if (!COUNTRIES.has(r.entity)) COUNTRIES.set(r.entity, []);
+    COUNTRIES.get(r.entity).push(r);
+  });
+  COUNTRIES.forEach(list => list.sort((a, b) => a.year - b.year));
+  const seriesOf = name => (name === 'World' ? WORLD : COUNTRIES.get(name) || []);
+  const valueAt = (name, year) => {
+    const r = seriesOf(name).find(d => d.year === year);
+    if (!r) throw new Error('No row for ' + name + ' ' + year);
+    return r;
+  };
+
+  const pct = v => Math.round(v) + '%';
+  const first = name => seriesOf(name)[0];
+  const last = name => { const s = seriesOf(name); return s[s.length - 1]; };
+  const X0 = WORLD[0].year;
+  const X1 = Math.max(last('World').year, ...[...COUNTRIES.values()].map(s => s[s.length - 1].year));
+
+  // Fill every number in the text from the CSV, so the page and the data can't drift apart.
+  document.querySelectorAll('[data-v]').forEach(el => {
+    const [name, year] = el.dataset.v.split('|');
+    const r = valueAt(name, +year);
+    const text = el.dataset.fmt === 'n' ? String(Math.round(r.value)) : pct(r.value);
+    if (el.textContent.trim() !== text) console.warn('Text value updated from CSV:', el.dataset.v, el.textContent, '->', text);
+    el.textContent = text;
+  });
+  document.querySelectorAll('[data-y]').forEach(el => {
+    const [name, year] = el.dataset.y.split('|');
+    el.textContent = String(valueAt(name, +year).year);
+  });
+
+  /* ---------------- Motion ---------------- */
+  const rootStyle = getComputedStyle(document.documentElement);
+  function drawDuration() {
+    const base = parseFloat(rootStyle.getPropertyValue('--tl-duration-base')) || 0;
+    const steps = parseFloat(rootStyle.getPropertyValue('--story-draw-steps')) || 0;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return reduce ? 0 : base * steps;
+  }
+
+  /* ---------------- Chart ---------------- */
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('chart-svg');
+  const chartBox = document.getElementById('chart');
+  const GAP_YEARS = 20;
+
+  function el(name, attrs, parent) {
+    const n = document.createElementNS(NS, name);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  let dims = null;
+  function measure() {
+    const w = chartBox.clientWidth, h = chartBox.clientHeight;
+    const phone = w < 560;
+    const m = { top: 14, right: phone ? 84 : 128, bottom: 28, left: phone ? 36 : 44 };
+    const pw = Math.max(80, w - m.left - m.right), ph = Math.max(80, h - m.top - m.bottom);
+    dims = {
+      w, h, m, phone, pw, ph,
+      x: yr => m.left + ((yr - X0) / (X1 - X0)) * pw,
+      y: v => m.top + (1 - v / 100) * ph,
+    };
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.setAttribute('width', w);
+    svg.setAttribute('height', h);
+  }
+
+  function drawAxes(g) {
+    const { x, y, m, pw, phone } = dims;
+    [0, 25, 50, 75, 100].forEach(v => {
+      el('line', { class: v === 0 ? 'c-baseline' : 'c-grid', x1: m.left, x2: m.left + pw, y1: y(v), y2: y(v) }, g);
+      const t = el('text', { class: 'c-tick', x: m.left - 8, y: y(v), 'text-anchor': 'end', 'dominant-baseline': 'middle' }, g);
+      t.textContent = v + '%';
+    });
+    const years = phone ? [X0, 1900, 1950, X1] : [X0, 1850, 1900, 1950, X1];
+    years.forEach((yr, i) => {
+      const t = el('text', { class: 'c-tick', x: x(yr), y: y(0) + 18, 'text-anchor': i === 0 ? 'start' : i === years.length - 1 ? 'end' : 'middle' }, g);
+      t.textContent = String(yr);
+    });
+  }
+
+  // A series as two paths: solid between close estimates, dashed across long gaps.
+  function drawSeries(g, data, role) {
+    const { x, y } = dims;
+    const grp = el('g', { class: 'c-series c-' + role }, g);
+    let solid = '', gap = '';
+    for (let i = 1; i < data.length; i++) {
+      const a = data[i - 1], b = data[i];
+      const seg = `M${x(a.year).toFixed(1)},${y(a.value).toFixed(1)}L${x(b.year).toFixed(1)},${y(b.value).toFixed(1)}`;
+      if (b.year - a.year > GAP_YEARS) gap += seg; else solid += seg;
+    }
+    if (solid) el('path', { class: 'c-line', d: solid }, grp);
+    if (gap) el('path', { class: 'c-line c-line--gap', d: gap }, grp);
+    const r = role === 'world' ? 3 : 2.5;
+    data.forEach(d => el('circle', { class: 'c-dot', cx: x(d.year), cy: y(d.value), r: data.length === 1 ? r + 1.5 : r }, grp));
+    return grp;
+  }
+
+  function wrapName(name, maxChars) {
+    if (name.length <= maxChars) return [name];
+    const words = name.split(' ');
+    const out = [];
+    let cur = '';
+    words.forEach(w => {
+      if (cur && (cur + ' ' + w).length > maxChars) { out.push(cur); cur = w; }
+      else cur = cur ? cur + ' ' + w : w;
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  // Direct labels in the right-hand column, nudged apart so they never overlap.
+  function drawLabels(g, items) {
+    const { x, y, m, pw, ph, phone } = dims;
+    const colX = m.left + pw + 10;
+    const maxChars = phone ? 10 : 15;
+    const NAME_H = phone ? 15 : 17, VAL_H = phone ? 14 : 15, PAD = 6;
+    const blocks = items.map(it => {
+      const lines = wrapName(it.name, maxChars);
+      const height = lines.length * NAME_H + VAL_H;
+      return { ...it, lines, height, want: y(it.end.value) - NAME_H * 0.7 };
+    }).sort((a, b) => a.want - b.want);
+    let cursor = m.top - 4;
+    blocks.forEach(b => { b.top = Math.max(b.want, cursor); cursor = b.top + b.height + PAD; });
+    const overflow = cursor - PAD - (m.top + ph + 10);
+    if (overflow > 0) {
+      let limit = m.top + ph + 10;
+      for (let i = blocks.length - 1; i >= 0; i--) {
+        const b = blocks[i];
+        b.top = Math.min(b.top, limit - b.height);
+        limit = b.top - PAD;
+      }
+    }
+    blocks.forEach(b => {
+      const px = x(b.end.year), py = y(b.end.value);
+      const labelMid = b.top + NAME_H * 0.7;
+      el('line', { class: 'c-leader', x1: px + 6, y1: py, x2: colX - 4, y2: labelMid }, g);
+      const t = el('text', { class: 'c-label c-label--' + b.role, x: colX, y: b.top + NAME_H - 4 }, g);
+      b.lines.forEach((ln, i) => {
+        const s = el('tspan', { class: 'c-label__name', x: colX, dy: i === 0 ? 0 : NAME_H }, t);
+        s.textContent = ln;
+      });
+      const v = el('tspan', { class: 'c-label__value', x: colX, dy: VAL_H }, t);
+      v.textContent = pct(b.end.value) + ' in ' + b.end.year;
+    });
+  }
+
+  function drawInlineLabel(g, r) {
+    const { x, y } = dims;
+    const t = el('text', { class: 'c-label c-label--world', x: x(r.year) + 12, y: y(r.value) - 10 }, g);
+    const a = el('tspan', { class: 'c-label__name' }, t); a.textContent = 'World';
+    const b = el('tspan', { class: 'c-label__value', x: x(r.year) + 12, dy: 16 }, t); b.textContent = pct(r.value) + ' in ' + r.year;
+  }
+
+  function drawAnnotations(g, notes) {
+    const { x, y } = dims;
+    notes.forEach(n => {
+      const r = valueAt('World', n.year);
+      const px = x(r.year), py = y(r.value);
+      el('circle', { class: 'c-annot-ring', cx: px, cy: py, r: 6 }, g);
+      el('line', { class: 'c-annot-leader', x1: px + 4, y1: py + 5, x2: px + 10, y2: py + 14 }, g);
+      const t = el('text', { class: 'c-annot', x: px + 12, y: py + 24 }, g);
+      const a = el('tspan', { class: 'c-annot__year' }, t); a.textContent = r.year + ': ' + pct(r.value);
+      const b = el('tspan', { x: px + 12, dy: 15 }, t); b.textContent = n.text;
+    });
+  }
+
+  let drawnTo = null;     // last world year drawn, for the draw-forward animation
+  let animFrame = null;
+
+  function render(state, animate) {
+    if (!dims) measure();
+    cancelAnimationFrame(animFrame);
+    svg.querySelectorAll(':scope > g, :scope > defs').forEach(n => n.remove());
+    const { x, m, h } = dims;
+    const root = el('g', {}, svg);
+    drawAxes(el('g', { class: 'c-axes' }, root));
+
+    // Comparison countries under the world line, highlighted country on top.
+    const others = (state.countries || []).filter(c => c.role === 'other');
+    const hi = (state.countries || []).filter(c => c.role === 'highlight');
+    const countryLayer = el('g', { class: 'c-fade' }, root);
+    others.concat(hi).forEach(c => drawSeries(countryLayer, seriesOf(c.name).filter(d => d.year >= X0), c.role));
+
+    // World line, clipped so it can draw itself forward.
+    const worldData = WORLD.filter(d => d.year <= state.worldTo);
+    const defs = el('defs', {}, svg);
+    const clip = el('clipPath', { id: 'world-clip' }, defs);
+    const endX = x(state.worldTo) + 8;
+    const startX = animate && drawnTo != null && drawnTo < state.worldTo ? x(drawnTo) + 8 : endX;
+    const rect = el('rect', { x: 0, y: 0, width: startX, height: h }, clip);
+    const worldG = el('g', { 'clip-path': 'url(#world-clip)' }, root);
+    if (worldData.length === 1) el('circle', { class: 'c-dot-start', cx: x(worldData[0].year), cy: dims.y(worldData[0].value), r: 7 }, worldG);
+    else drawSeries(worldG, worldData, 'world');
+
+    // Gold marker on the highlighted country's latest estimate.
+    hi.forEach(c => { const e = last(c.name); el('circle', { class: 'c-marker', cx: x(e.year), cy: dims.y(e.value), r: 6 }, root); });
+
+    // Labels and notes appear once the line has finished drawing.
+    const after = el('g', { class: 'c-fade' }, root);
+    if (state.annotations) drawAnnotations(after, state.annotations);
+    if (state.labels === 'inline') drawInlineLabel(after, worldData[worldData.length - 1]);
+    else {
+      const items = [{ name: 'World', role: 'world', end: worldData[worldData.length - 1] }]
+        .concat((state.countries || []).map(c => ({ name: c.name, role: c.role, end: last(c.name) })));
+      drawLabels(after, items);
+    }
+
+    const dur = startX < endX ? drawDuration() : 0;
+    if (dur > 0) {
+      after.style.opacity = '0';
+      const t0 = performance.now();
+      const tick = now => {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        rect.setAttribute('width', startX + (endX - startX) * eased);
+        if (p < 1) animFrame = requestAnimationFrame(tick);
+        else after.style.opacity = '1';
+      };
+      animFrame = requestAnimationFrame(tick);
+    }
+    if (state.fadeCountries && drawDuration() > 0) {
+      countryLayer.style.opacity = '0';
+      requestAnimationFrame(() => requestAnimationFrame(() => { countryLayer.style.opacity = '1'; }));
+    }
+    drawnTo = state.worldTo;
+    void m;
+  }
+
+  /* ---------------- Steps ---------------- */
+  const W = y => valueAt('World', y);
+  const span = name => { const a = first(name), b = last(name); return { a, b }; };
+  function describeCountry(name) {
+    const { a, b } = span(name);
+    if (a === b) return `${name} has 1 estimate, ${pct(a.value)} in ${a.year}`;
+    return `${name} goes from ${pct(a.value)} in ${a.year} to ${pct(b.value)} in ${b.year}`;
+  }
+
+  const explore = { picked: ['India'], highlight: 'India' };
+
+  const STEPS = {
+    1: {
+      state: () => ({ worldTo: X0, labels: 'inline' }),
+      summary: () => `The chart shows a single point: in ${W(X0).year}, ${pct(W(X0).value)} of the world's adults could read and write.`,
+      table: () => ({ title: `World, ${X0}`, names: ['World'], to: X0 }),
+    },
+    2: {
+      state: () => ({ worldTo: 1900, labels: 'inline' }),
+      summary: () => `The world line rises slowly, from ${pct(W(X0).value)} in ${X0} to ${pct(W(1900).value)} in 1900.`,
+      table: () => ({ title: `World, ${X0} to 1900`, names: ['World'], to: 1900 }),
+    },
+    3: {
+      state: () => ({ worldTo: last('World').year, labels: 'column',
+        annotations: [{ year: 1910, text: 'growth speeds up' }, { year: 1950, text: 'more than half' }] }),
+      summary: () => `The world line climbs from ${pct(W(1900).value)} in 1900 to ${pct(W(1950).value)} in 1950 and ${pct(last('World').value)} in ${last('World').year}.`,
+      table: () => ({ title: `World, ${X0} to ${last('World').year}`, names: ['World'] }),
+    },
+    4: {
+      state: () => ({ worldTo: last('World').year, labels: 'column', fadeCountries: true,
+        countries: [{ name: 'United States', role: 'other' }, { name: 'Haiti', role: 'other' }, { name: 'Mexico', role: 'highlight' }] }),
+      summary: () => `Next to the world line, the United States starts at ${pct(first('United States').value)} in ${first('United States').year} and reaches ${pct(last('United States').value)} by ${last('United States').year}, Mexico rises from ${pct(first('Mexico').value)} in ${first('Mexico').year} to ${pct(last('Mexico').value)} in ${last('Mexico').year}, and Haiti rises from ${pct(first('Haiti').value)} in ${first('Haiti').year} to ${pct(last('Haiti').value)} in ${last('Haiti').year}.`,
+      table: () => ({ title: 'Mexico, the United States and Haiti, with the world', names: ['Mexico', 'United States', 'Haiti', 'World'] }),
+    },
+    5: {
+      state: () => ({ worldTo: last('World').year, labels: 'column',
+        countries: explore.picked.map(n => ({ name: n, role: n === explore.highlight ? 'highlight' : 'other' })) }),
+      summary: () => {
+        const w = `The world line rises from ${pct(W(X0).value)} in ${X0} to ${pct(last('World').value)} in ${last('World').year}`;
+        if (!explore.picked.length) return w + '; no countries are picked yet.';
+        const order = [explore.highlight, ...explore.picked.filter(n => n !== explore.highlight)];
+        return w + '; ' + order.map(describeCountry).join('; ') + '.';
+      },
+      table: () => ({ title: explore.picked.length ? 'Your countries, with the world' : 'World', names: [...explore.picked, 'World'] }),
+    },
+  };
+
+  const stepEls = [...document.querySelectorAll('.step')];
+  const liveSummary = document.getElementById('chart-summary');
+  let active = 0;
+
+  function updateSummaries() {
+    stepEls.forEach(s => { s.querySelector('.summary-text').textContent = STEPS[s.dataset.step].summary(); });
+  }
+
+  function setStep(n, opts) {
+    opts = opts || {};
+    if (n === active && !opts.force) return;
+    const prev = active;
+    active = n;
+    stepEls.forEach(s => s.classList.toggle('is-active', +s.dataset.step === n));
+    const forward = n > prev;
+    if (!forward) drawnTo = null;
+    render(STEPS[n].state(), forward && !opts.noAnimate);
+    liveSummary.textContent = STEPS[n].summary();
+  }
+
+  /* ---------------- Scroll ---------------- */
+  const figure = document.getElementById('figure');
+  function pickStep() {
+    const vh = window.innerHeight;
+    const phone = window.matchMedia('(max-width: 760px)').matches;
+    const fb = figure.getBoundingClientRect().bottom;
+    const line = phone ? fb + (vh - fb) * 0.4 : vh * 0.55;
+    let n = 1;
+    stepEls.forEach(s => { if (s.querySelector('.step__card').getBoundingClientRect().top <= line) n = +s.dataset.step; });
+    // Keyboard focus wins while the focused step's card is still on screen.
+    const focused = document.activeElement && document.activeElement.closest && document.activeElement.closest('.step');
+    if (focused) {
+      const r = focused.querySelector('.step__card').getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh) n = +focused.dataset.step;
+    }
+    setStep(n);
+  }
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; pickStep(); });
+  }, { passive: true });
+
+  // Keyboard: moving focus into a step makes it the active one.
+  stepEls.forEach(s => s.addEventListener('focusin', () => setStep(+s.dataset.step)));
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { measure(); render(STEPS[active].state(), false); pickStep(); }, 120);
+  });
+
+  /* ---------------- Tables ---------------- */
+  const dialog = document.getElementById('table-dialog');
+  const dialogTitle = document.getElementById('table-dialog-title');
+  const dialogBody = document.getElementById('table-dialog-body');
+  let opener = null;
+
+  function buildTable(spec) {
+    const table = document.createElement('table');
+    table.className = 'data-table';
+    const cap = table.createCaption();
+    cap.textContent = 'Share of adults (15+) who can read and write. Source: Our World in Data, CC BY 4.0.';
+    const thead = table.createTHead().insertRow();
+    ['Place', 'Year', 'Share who can read'].forEach((h, i) => {
+      const th = document.createElement('th'); th.scope = 'col'; th.textContent = h;
+      if (i > 0) th.className = 'num';
+      thead.appendChild(th);
+    });
+    const tbody = table.createTBody();
+    spec.names.forEach(name => {
+      seriesOf(name).filter(d => d.year >= X0 && (spec.to == null || d.year <= spec.to)).forEach(d => {
+        const tr = tbody.insertRow();
+        const th = document.createElement('th'); th.scope = 'row'; th.textContent = name; tr.appendChild(th);
+        const y = tr.insertCell(); y.className = 'num'; y.textContent = d.year;
+        const v = tr.insertCell(); v.className = 'num'; v.textContent = d.value.toFixed(1) + '%';
+      });
+    });
+    return table;
+  }
+
+  document.querySelectorAll('[data-table]').forEach(btn => btn.addEventListener('click', () => {
+    const n = +btn.dataset.table;
+    const spec = STEPS[n].table();
+    opener = btn;
+    dialogTitle.textContent = `Step ${n} table: ${spec.title}`;
+    dialogBody.replaceChildren(buildTable(spec));
+    const note = document.createElement('p');
+    note.className = 'tl-small';
+    note.textContent = 'Values are shown to 1 decimal place. The chart and text round them to whole numbers.';
+    dialogBody.appendChild(note);
+    dialog.showModal();
+    dialogBody.scrollTop = 0;
+  }));
+  document.getElementById('table-dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { if (opener) opener.focus(); });
+
+  /* ---------------- Explore ---------------- */
+  const MAX = 3;
+  const search = document.getElementById('country-search');
+  const list = document.getElementById('country-list');
+  const status = document.getElementById('picker-status');
+  const picked = document.getElementById('picked');
+  const names = [...COUNTRIES.keys()]
+    .filter(n => COUNTRIES.get(n).some(d => d.year >= X0))
+    .sort((a, b) => a.localeCompare(b, 'en'));
+  const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  function metaFor(name) {
+    const s = seriesOf(name).filter(d => d.year >= X0);
+    return s.length === 1 ? `1 estimate, ${s[0].year}` : `${s.length} estimates, ${s[0].year}–${s[s.length - 1].year}`;
+  }
+
+  function buildList() {
+    const q = fold(search.value.trim());
+    list.replaceChildren();
+    const shown = names.filter(n => !q || fold(n).includes(q));
+    if (!shown.length) {
+      const p = document.createElement('p'); p.className = 'picker__empty';
+      p.textContent = `No country matches “${search.value.trim()}”. Try a shorter search.`;
+      list.appendChild(p);
+      return;
+    }
+    const full = explore.picked.length >= MAX;
+    shown.forEach(n => {
+      const label = document.createElement('label');
+      label.className = 'picker__option';
+      const box = document.createElement('input');
+      box.type = 'checkbox'; box.value = n;
+      box.checked = explore.picked.includes(n);
+      box.disabled = full && !box.checked;
+      const name = document.createElement('span'); name.textContent = n;
+      const meta = document.createElement('span'); meta.className = 'picker__option-meta'; meta.textContent = metaFor(n);
+      box.tabIndex = -1;
+      label.append(box, name, meta);
+      list.appendChild(label);
+    });
+    setRoving(lastFocused);
+  }
+
+  // One Tab stop for the whole list; arrow keys move within it.
+  let lastFocused = null;
+  function setRoving(value) {
+    const boxes = [...list.querySelectorAll('input:not(:disabled)')];
+    if (!boxes.length) return;
+    const target = boxes.find(b => b.value === value) || boxes[0];
+    boxes.forEach(b => { b.tabIndex = b === target ? 0 : -1; });
+  }
+
+  function updateStatus() {
+    const k = explore.picked.length;
+    status.textContent = k >= MAX
+      ? `You've picked ${MAX} of ${MAX}. Remove one to swap in another.`
+      : `${k} of ${MAX} picked. ${names.length} countries and territories to choose from.`;
+  }
+
+  function buildPicked() {
+    picked.replaceChildren();
+    if (explore.picked.length) {
+      const h = document.createElement('p'); h.className = 'tl-label-text'; h.style.margin = '0'; h.textContent = 'Your countries';
+      picked.appendChild(h);
+    }
+    explore.picked.forEach(n => {
+      const row = document.createElement('div');
+      row.className = 'picked__item' + (n === explore.highlight ? ' is-highlight' : '');
+      const sw = document.createElement('span'); sw.className = 'picked__swatch'; sw.setAttribute('aria-hidden', 'true');
+      const nm = document.createElement('span'); nm.className = 'picked__name'; nm.textContent = n;
+      const btns = document.createElement('span'); btns.className = 'picked__btns';
+      const hb = document.createElement('button');
+      hb.type = 'button'; hb.className = 'tl-btn tl-btn--quiet tl-btn--sm';
+      hb.textContent = n === explore.highlight ? 'Highlighted' : 'Highlight';
+      hb.setAttribute('aria-pressed', String(n === explore.highlight));
+      hb.setAttribute('aria-label', `Highlight ${n}`);
+      hb.addEventListener('click', () => { explore.highlight = n; refreshExplore(`${n} is now highlighted.`, `[aria-label="Highlight ${CSS.escape(n)}"]`); });
+      const rb = document.createElement('button');
+      rb.type = 'button'; rb.className = 'tl-btn tl-btn--quiet tl-btn--sm';
+      rb.textContent = 'Remove';
+      rb.setAttribute('aria-label', `Remove ${n}`);
+      rb.addEventListener('click', () => { removeCountry(n); search.focus(); });
+      btns.append(hb, rb);
+      row.append(sw, nm, btns);
+      picked.appendChild(row);
+    });
+  }
+
+  function refreshExplore(message, refocus) {
+    buildList(); buildPicked(); updateStatus(); updateSummaries();
+    if (message) status.textContent = message + ' ' + status.textContent;
+    if (active === 5) { render(STEPS[5].state(), false); liveSummary.textContent = STEPS[5].summary(); }
+    if (refocus) { const b = picked.querySelector(refocus); if (b) b.focus(); }
+  }
+  function addCountry(n) {
+    if (explore.picked.includes(n) || explore.picked.length >= MAX) return;
+    explore.picked.push(n);
+    if (!explore.highlight) explore.highlight = n;
+  }
+  function removeCountry(n) {
+    explore.picked = explore.picked.filter(p => p !== n);
+    if (explore.highlight === n) explore.highlight = explore.picked[0] || null;
+    refreshExplore(`Removed ${n}.`);
+  }
+
+  list.addEventListener('change', e => {
+    const box = e.target;
+    if (box.type !== 'checkbox') return;
+    const n = box.value;
+    if (box.checked) addCountry(n); else { explore.picked = explore.picked.filter(p => p !== n); if (explore.highlight === n) explore.highlight = explore.picked[0] || null; }
+    refreshExplore(box.checked ? `Added ${n}.` : `Removed ${n}.`);
+    const again = list.querySelector(`input[value="${CSS.escape(n)}"]`);
+    if (again) again.focus();
+  });
+  search.addEventListener('input', () => { buildList(); });
+  search.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { const b = list.querySelector('input:not(:disabled)'); if (b) { e.preventDefault(); b.focus(); } }
+  });
+  list.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const boxes = [...list.querySelectorAll('input:not(:disabled)')];
+    const i = boxes.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    if (e.key === 'ArrowUp' && i === 0) { search.focus(); return; }
+    const next = boxes[Math.max(0, Math.min(boxes.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)))];
+    lastFocused = next.value;
+    setRoving(lastFocused);
+    next.focus();
+  });
+  list.addEventListener('focusin', e => { if (e.target.type === 'checkbox') { lastFocused = e.target.value; setRoving(lastFocused); } });
+
+  /* ---------------- Start ---------------- */
+  buildList(); buildPicked(); updateStatus(); updateSummaries();
+  measure();
+  setStep(1, { force: true, noAnimate: true });
+  pickStep();
+  if (location.hash === '#explore') setStep(5);
+  document.querySelector('.skip-link').addEventListener('click', () => {
+    setTimeout(() => { setStep(5); document.getElementById('explore').focus({ preventScroll: true }); }, 0);
+  });
+
+  // For the automated tests.
+  window.__story = { setStep, explore, refreshExplore, addCountry, get active() { return active; } };
+})();

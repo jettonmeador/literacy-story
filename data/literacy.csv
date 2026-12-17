@@ -1,0 +1,1283 @@
+series,entity,year,literacy_rate_pct
+world,World,1820,12.04668918
+world,World,1870,18.74055449
+world,World,1880,19.6284556
+world,World,1890,20.5163567
+world,World,1900,21.40425781
+world,World,1910,26.44560193
+world,World,1920,31.62316322
+world,World,1930,32.52762946
+world,World,1940,41.87922436
+world,World,1950,56
+world,World,1960,60.7
+world,World,1970,65.8
+world,World,1980,70
+world,World,1990,75.7
+world,World,2000,81.9
+world,World,2012,85.36389
+world,World,2013,85.49051
+world,World,2014,85.80934
+world,World,2015,86.01721
+world,World,2016,86.24776
+country,Afghanistan,1979,18.157681
+country,Afghanistan,2011,31.741119
+country,Afghanistan,2015,38.168041
+country,Albania,2001,98.712982
+country,Albania,2008,95.938637
+country,Albania,2011,96.845299
+country,Albania,2012,97.246971
+country,Albania,2015,97.553902
+country,Algeria,1987,49.630878
+country,Algeria,2002,69.873497
+country,Algeria,2006,72.648682
+country,Algeria,2008,75.136047
+country,Algeria,2015,79.608398
+country,American Samoa,1980,97.344162
+country,Andorra,2011,100
+country,Angola,2001,67.405418
+country,Angola,2014,70.991089
+country,Angola,2015,71.164162
+country,Anguilla,1984,95
+country,Antigua and Barbuda,2001,98.949997
+country,Antigua and Barbuda,2014,98.949997
+country,Argentina,1900,51.299999
+country,Argentina,1910,60.400002
+country,Argentina,1920,68.199997
+country,Argentina,1930,74.900002
+country,Argentina,1940,81.699997
+country,Argentina,1950,87.599998
+country,Argentina,1960,91.400002
+country,Argentina,1970,93
+country,Argentina,1979,94.199997
+country,Argentina,1980,93.912857
+country,Argentina,1991,96.128197
+country,Argentina,2001,97.193314
+country,Argentina,2014,98.034019
+country,Argentina,2015,98.089973
+country,Armenia,1989,98.751961
+country,Armenia,2001,99.400162
+country,Armenia,2011,99.744408
+country,Armenia,2015,99.768417
+country,Aruba,2000,97.291252
+country,Aruba,2010,96.822639
+country,Aruba,2015,97.5242
+country,Australia,2003,99
+country,Austria,2011,98
+country,Azerbaijan,1999,98.791801
+country,Azerbaijan,2007,99.601913
+country,Azerbaijan,2009,99.759842
+country,Azerbaijan,2010,99.771141
+country,Azerbaijan,2011,99.778633
+country,Azerbaijan,2012,99.775772
+country,Azerbaijan,2013,99.78936
+country,Azerbaijan,2014,99.788986
+country,Azerbaijan,2015,99.80526
+country,Bahamas,2003,95.599998
+country,Bahrain,1981,69.75351
+country,Bahrain,1991,84.013832
+country,Bahrain,2001,86.548737
+country,Bahrain,2010,94.556793
+country,Bahrain,2015,95.717262
+country,Bangladesh,1981,29.22723
+country,Bangladesh,1991,35.319302
+country,Bangladesh,2001,47.4855
+country,Bangladesh,2014,60.575218
+country,Bangladesh,2015,61.493832
+country,Barbados,1970,99.268082
+country,Barbados,2002,99.699997
+country,Belarus,1989,97.883369
+country,Belarus,1999,99.590729
+country,Belarus,2009,99.617058
+country,Belarus,2015,99.722038
+country,Belgium,2003,99
+country,Belize,1991,70.298424
+country,Belize,2015,82.776817
+country,Benin,1979,16.48279
+country,Benin,1992,27.245251
+country,Benin,2002,34.657848
+country,Benin,2006,28.70211
+country,Benin,2015,38.44714
+country,Bermuda,2005,98
+country,Bhutan,2005,52.81469
+country,Bhutan,2012,57.0336
+country,Bhutan,2015,63.906818
+country,Bolivia,1900,18
+country,Bolivia,1910,20
+country,Bolivia,1920,22
+country,Bolivia,1930,25
+country,Bolivia,1940,28
+country,Bolivia,1950,32
+country,Bolivia,1960,44
+country,Bolivia,1970,58
+country,Bolivia,1971,59
+country,Bolivia,1972,60
+country,Bolivia,1973,61
+country,Bolivia,1974,62
+country,Bolivia,1975,63
+country,Bolivia,1976,63.208149
+country,Bolivia,1992,79.991768
+country,Bolivia,2001,86.723671
+country,Bolivia,2007,90.743469
+country,Bolivia,2008,90.698112
+country,Bolivia,2009,91.167831
+country,Bolivia,2011,92.226151
+country,Bolivia,2012,94.460571
+country,Bolivia,2015,95.141922
+country,Bosnia and Herzegovina,1991,87.82251
+country,Bosnia and Herzegovina,2000,96.663101
+country,Bosnia and Herzegovina,2014,98.377647
+country,Bosnia and Herzegovina,2015,98.485764
+country,Botswana,1991,68.58091
+country,Botswana,2003,81.188713
+country,Botswana,2014,87.707512
+country,Botswana,2015,88.224411
+country,Brazil,1900,35
+country,Brazil,1910,35
+country,Brazil,1920,35
+country,Brazil,1930,39
+country,Brazil,1940,44
+country,Brazil,1950,49
+country,Brazil,1960,60
+country,Brazil,1970,68
+country,Brazil,1979,75
+country,Brazil,1980,74.586731
+country,Brazil,2000,86.367882
+country,Brazil,2004,88.616241
+country,Brazil,2006,89.615227
+country,Brazil,2007,90.009369
+country,Brazil,2008,90.036621
+country,Brazil,2009,90.29821
+country,Brazil,2010,90.379181
+country,Brazil,2011,91.41124
+country,Brazil,2012,91.337852
+country,Brazil,2013,91.484238
+country,Brazil,2015,92.586807
+country,British Virgin Islands,1991,97.800003
+country,Brunei,1981,77.834213
+country,Brunei,1991,87.804176
+country,Brunei,2001,92.671127
+country,Brunei,2011,96.085564
+country,Brunei,2015,96.656532
+country,Bulgaria,2001,98.20356
+country,Bulgaria,2011,98.352448
+country,Bulgaria,2015,98.38858
+country,Burkina Faso,1975,8.6851501
+country,Burkina Faso,1991,13.56923
+country,Burkina Faso,1996,12.84817
+country,Burkina Faso,2003,21.82292
+country,Burkina Faso,2005,23.55372
+country,Burkina Faso,2006,22.47258
+country,Burkina Faso,2007,28.72921
+country,Burkina Faso,2014,34.599411
+country,Burkina Faso,2015,37.7467
+country,Burundi,1979,22.508551
+country,Burundi,1990,37.38472
+country,Burundi,2000,59.303619
+country,Burundi,2008,86.947868
+country,Burundi,2015,85.496094
+country,Cambodia,1998,67.33503
+country,Cambodia,2004,73.609947
+country,Cambodia,2008,77.58654
+country,Cambodia,2009,73.900032
+country,Cambodia,2015,78.34594
+country,Cameroon,1976,41.216209
+country,Cameroon,2000,68.409157
+country,Cameroon,2007,70.679939
+country,Cameroon,2010,71.290512
+country,Cameroon,2015,74.98558
+country,Canada,2003,99
+country,Cape Verde,1990,62.79686
+country,Cape Verde,2004,80.019722
+country,Cape Verde,2012,85.327789
+country,Cape Verde,2015,88.465424
+country,Cayman Islands,2007,98.867821
+country,Central African Republic,1975,18.23617
+country,Central African Republic,1988,33.62442
+country,Central African Republic,2000,50.645168
+country,Central African Republic,2010,36.752609
+country,Central African Republic,2015,36.752609
+country,Chad,1993,10.89465
+country,Chad,2000,25.654209
+country,Chad,2004,28.38143
+country,Chad,2014,39.049671
+country,Chad,2015,40.018242
+country,Chile,1900,43
+country,Chile,1910,53
+country,Chile,1920,63
+country,Chile,1930,75
+country,Chile,1940,73
+country,Chile,1950,79
+country,Chile,1960,84
+country,Chile,1970,88
+country,Chile,1979,91
+country,Chile,1980,92
+country,Chile,1982,91.128403
+country,Chile,1992,94.291138
+country,Chile,2002,95.716621
+country,Chile,2008,98.64901
+country,Chile,2009,98.55368
+country,Chile,2011,96.703011
+country,Chile,2013,96.270683
+country,Chile,2015,96.627548
+country,China,1982,65.505089
+country,China,1990,77.785057
+country,China,2000,90.920212
+country,China,2010,95.124481
+country,China,2015,96.357452
+country,Colombia,1900,34
+country,Colombia,1910,39
+country,Colombia,1920,44
+country,Colombia,1930,52
+country,Colombia,1940,57
+country,Colombia,1950,62
+country,Colombia,1960,70
+country,Colombia,1970,78
+country,Colombia,1971,79
+country,Colombia,1972,79
+country,Colombia,1973,80
+country,Colombia,1974,81
+country,Colombia,1975,81
+country,Colombia,1976,82
+country,Colombia,1977,82
+country,Colombia,1978,83
+country,Colombia,1979,84
+country,Colombia,1980,84
+country,Colombia,1981,85
+country,Colombia,1993,91.063087
+country,Colombia,1996,91.207161
+country,Colombia,2004,92.80378
+country,Colombia,2005,92.848663
+country,Colombia,2006,92.299683
+country,Colombia,2007,92.651787
+country,Colombia,2008,93.378181
+country,Colombia,2009,93.24469
+country,Colombia,2010,93.37233
+country,Colombia,2011,93.580528
+country,Colombia,2014,94.183456
+country,Colombia,2015,94.577057
+country,Comoros,1980,47.919231
+country,Comoros,2000,68.489227
+country,Comoros,2014,77.573273
+country,Comoros,2015,78.13739
+country,Congo,2011,79.311172
+country,Congo,2015,79.311172
+country,Cook Islands,2011,95
+country,Costa Rica,1900,36
+country,Costa Rica,1910,46
+country,Costa Rica,1920,57
+country,Costa Rica,1930,67
+country,Costa Rica,1940,73
+country,Costa Rica,1950,79
+country,Costa Rica,1960,83
+country,Costa Rica,1970,88
+country,Costa Rica,1971,89
+country,Costa Rica,1972,89
+country,Costa Rica,1973,89
+country,Costa Rica,1974,90
+country,Costa Rica,1975,90
+country,Costa Rica,1976,90
+country,Costa Rica,1977,91
+country,Costa Rica,1978,91
+country,Costa Rica,1979,91
+country,Costa Rica,1980,92
+country,Costa Rica,1981,92
+country,Costa Rica,1982,92
+country,Costa Rica,1983,92
+country,Costa Rica,1984,92.629044
+country,Costa Rica,2000,94.868187
+country,Costa Rica,2011,97.406578
+country,Costa Rica,2015,97.647247
+country,Cote d'Ivoire,1988,34.139278
+country,Cote d'Ivoire,1998,36.350239
+country,Cote d'Ivoire,2000,48.740761
+country,Cote d'Ivoire,2012,40.981628
+country,Cote d'Ivoire,2015,43.26532
+country,Croatia,1991,96.701553
+country,Croatia,2001,98.146683
+country,Croatia,2011,99.125359
+country,Croatia,2015,99.272591
+country,Cuba,1900,46
+country,Cuba,1910,57
+country,Cuba,1920,64
+country,Cuba,1930,71
+country,Cuba,1940,76
+country,Cuba,1950,78
+country,Cuba,1960,79
+country,Cuba,1970,89
+country,Cuba,1971,90
+country,Cuba,1972,90
+country,Cuba,1973,90
+country,Cuba,1974,91
+country,Cuba,1975,91
+country,Cuba,1976,91
+country,Cuba,1977,92
+country,Cuba,1978,92
+country,Cuba,1979,92
+country,Cuba,1980,93
+country,Cuba,1981,97.846649
+country,Cuba,2002,99.799072
+country,Cuba,2012,99.752533
+country,Cuba,2015,99.710716
+country,Cyprus,1992,94.362473
+country,Cyprus,2001,96.803627
+country,Cyprus,2011,98.678429
+country,Cyprus,2015,99.059776
+country,Czech Republic,2011,99
+country,Democratic Republic of Congo,2001,67.172989
+country,Democratic Republic of Congo,2007,61.205551
+country,Democratic Republic of Congo,2012,75.017189
+country,Democratic Republic of Congo,2015,77.221672
+country,Denmark,2003,99
+country,Djibouti,2003,67.900002
+country,Dominica,2003,94
+country,Dominican Republic,1920,29
+country,Dominican Republic,1930,26
+country,Dominican Republic,1940,30
+country,Dominican Republic,1950,43
+country,Dominican Republic,1960,64
+country,Dominican Republic,1970,67
+country,Dominican Republic,1971,68
+country,Dominican Republic,1972,68
+country,Dominican Republic,1973,69
+country,Dominican Republic,1974,70
+country,Dominican Republic,1975,70
+country,Dominican Republic,1976,71
+country,Dominican Republic,1977,72
+country,Dominican Republic,1978,73
+country,Dominican Republic,1979,73
+country,Dominican Republic,1980,74
+country,Dominican Republic,1981,73.064568
+country,Dominican Republic,2002,86.996468
+country,Dominican Republic,2007,88.244461
+country,Dominican Republic,2010,89.538727
+country,Dominican Republic,2011,90.10627
+country,Dominican Republic,2012,90.155182
+country,Dominican Republic,2013,90.858147
+country,Dominican Republic,2014,91.763771
+country,Dominican Republic,2015,92.465424
+country,Ecuador,1900,33
+country,Ecuador,1910,38
+country,Ecuador,1920,42
+country,Ecuador,1930,46
+country,Ecuador,1940,51
+country,Ecuador,1950,56
+country,Ecuador,1960,65
+country,Ecuador,1970,74
+country,Ecuador,1971,75
+country,Ecuador,1972,76
+country,Ecuador,1973,77
+country,Ecuador,1974,77
+country,Ecuador,1975,78
+country,Ecuador,1976,79
+country,Ecuador,1977,80
+country,Ecuador,1978,80
+country,Ecuador,1979,81
+country,Ecuador,1980,82
+country,Ecuador,1981,82
+country,Ecuador,1982,83.552689
+country,Ecuador,1990,88.298759
+country,Ecuador,2001,90.984032
+country,Ecuador,2007,84.192719
+country,Ecuador,2009,84.206963
+country,Ecuador,2010,91.854042
+country,Ecuador,2011,91.586899
+country,Ecuador,2012,92.064728
+country,Ecuador,2013,93.294632
+country,Ecuador,2014,94.222649
+country,Ecuador,2015,94.515472
+country,Egypt,1976,38.196758
+country,Egypt,1986,44.423988
+country,Egypt,1996,55.587002
+country,Egypt,2005,71.408859
+country,Egypt,2006,66.369911
+country,Egypt,2010,72.047852
+country,Egypt,2012,73.865593
+country,Egypt,2013,75.06073
+country,Egypt,2015,75.842621
+country,El Salvador,1900,26
+country,El Salvador,1910,27
+country,El Salvador,1920,27
+country,El Salvador,1930,28
+country,El Salvador,1940,35
+country,El Salvador,1950,42
+country,El Salvador,1960,48
+country,El Salvador,1970,58
+country,El Salvador,1971,59
+country,El Salvador,1972,60
+country,El Salvador,1973,61
+country,El Salvador,1974,61
+country,El Salvador,1975,62
+country,El Salvador,1992,74.143158
+country,El Salvador,2004,80.778358
+country,El Salvador,2006,83.559464
+country,El Salvador,2007,82.028633
+country,El Salvador,2008,83.951302
+country,El Salvador,2009,84.10289
+country,El Salvador,2010,84.492722
+country,El Salvador,2011,85.493988
+country,El Salvador,2013,86.767578
+country,El Salvador,2015,87.648216
+country,Equatorial Guinea,2000,88.308296
+country,Equatorial Guinea,2014,94.956741
+country,Equatorial Guinea,2015,95.195663
+country,Eritrea,2002,52.51395
+country,Eritrea,2014,72.790489
+country,Eritrea,2015,73.845253
+country,Estonia,1989,99.72644
+country,Estonia,2000,99.767197
+country,Estonia,2011,99.885788
+country,Estonia,2015,99.823509
+country,Ethiopia,1994,27.01136
+country,Ethiopia,2004,35.900002
+country,Ethiopia,2005,29.820339
+country,Ethiopia,2007,38.995979
+country,Ethiopia,2015,49.031521
+country,Fiji,2003,93.699997
+country,Finland,2000,100
+country,France,1820,38
+country,France,1870,69
+country,France,2003,99
+country,French Polynesia,1977,98
+country,Gabon,1993,72.233673
+country,Gabon,2004,81.84552
+country,Gabon,2012,82.283798
+country,Gabon,2015,83.237877
+country,Gambia,2000,36.81773
+country,Gambia,2014,54.387562
+country,Gambia,2015,55.572762
+country,Georgia,2002,99.652351
+country,Georgia,2014,99.752243
+country,Georgia,2015,99.759621
+country,Germany,2003,99
+country,Ghana,2000,57.897469
+country,Ghana,2010,71.49707
+country,Ghana,2015,76.575897
+country,Gibraltar,2011,80
+country,Greece,1981,90.512321
+country,Greece,1991,92.610451
+country,Greece,2001,95.994362
+country,Greece,2014,97.532379
+country,Greece,2015,95.29287
+country,Greenland,2001,100
+country,Grenada,1970,97.794472
+country,Grenada,2003,96
+country,Guam,1980,96.420647
+country,Guam,1990,99.369148
+country,Guam,2015,99.78904
+country,Guatemala,1900,12
+country,Guatemala,1910,13
+country,Guatemala,1920,15
+country,Guatemala,1930,19
+country,Guatemala,1940,24
+country,Guatemala,1950,29
+country,Guatemala,1960,35
+country,Guatemala,1970,45
+country,Guatemala,1971,46
+country,Guatemala,1972,47
+country,Guatemala,1973,48
+country,Guatemala,1974,48
+country,Guatemala,1975,49
+country,Guatemala,1976,50
+country,Guatemala,1977,51
+country,Guatemala,1978,52
+country,Guatemala,1979,52
+country,Guatemala,1994,64.211639
+country,Guatemala,2002,69.10173
+country,Guatemala,2012,78.264862
+country,Guatemala,2013,77.038673
+country,Guatemala,2014,81.285896
+country,Guatemala,2015,79.074211
+country,Guinea,1996,20.553749
+country,Guinea,2003,29.70402
+country,Guinea,2010,25.307739
+country,Guinea,2015,30.47279
+country,Guinea-Bissau,1979,19.95825
+country,Guinea-Bissau,2000,41.357769
+country,Guinea-Bissau,2014,58.729321
+country,Guinea-Bissau,2015,59.77285
+country,Guyana,2009,84.994011
+country,Guyana,2015,87.535316
+country,Haiti,1900,8
+country,Haiti,1910,8
+country,Haiti,1920,8
+country,Haiti,1930,8
+country,Haiti,1940,9
+country,Haiti,1950,11
+country,Haiti,1960,16
+country,Haiti,1970,22
+country,Haiti,1971,23
+country,Haiti,1972,24
+country,Haiti,1973,25
+country,Haiti,1974,25
+country,Haiti,1975,26
+country,Haiti,1976,27
+country,Haiti,1977,28
+country,Haiti,1978,29
+country,Haiti,1979,30
+country,Haiti,1980,31
+country,Haiti,1981,31
+country,Haiti,1982,34.734692
+country,Haiti,2003,58.7439
+country,Haiti,2006,48.68502
+country,Haiti,2015,60.68935
+country,Honduras,1900,28
+country,Honduras,1910,30
+country,Honduras,1920,32
+country,Honduras,1930,33
+country,Honduras,1940,35
+country,Honduras,1950,40
+country,Honduras,1960,44
+country,Honduras,1970,53
+country,Honduras,1971,54
+country,Honduras,1972,55
+country,Honduras,1973,56
+country,Honduras,1974,57
+country,Honduras,1975,58
+country,Honduras,1976,58
+country,Honduras,1977,59
+country,Honduras,1978,60
+country,Honduras,1979,61
+country,Honduras,1980,61
+country,Honduras,1981,62
+country,Honduras,1982,63
+country,Honduras,1983,64
+country,Honduras,1984,64
+country,Honduras,1985,65
+country,Honduras,1986,66
+country,Honduras,1987,66
+country,Honduras,1988,67
+country,Honduras,1989,68
+country,Honduras,2001,80.011032
+country,Honduras,2007,83.588989
+country,Honduras,2010,84.755363
+country,Honduras,2011,85.123306
+country,Honduras,2012,85.355553
+country,Honduras,2013,85.464417
+country,Honduras,2014,87.197533
+country,Honduras,2015,88.424583
+country,Hong Kong,2002,93.5
+country,Hungary,1980,98.858292
+country,Hungary,1994,98.982071
+country,Hungary,2004,99.029221
+country,Hungary,2014,99.050117
+country,Hungary,2015,99.380882
+country,Iceland,2003,99
+country,India,1981,40.763592
+country,India,1991,48.222069
+country,India,2001,61.014561
+country,India,2006,62.754471
+country,India,2011,69.302559
+country,India,2015,72.225304
+country,Indonesia,1980,67.312668
+country,Indonesia,1990,81.519852
+country,Indonesia,2004,90.384789
+country,Indonesia,2006,91.982269
+country,Indonesia,2008,92.192299
+country,Indonesia,2009,92.581703
+country,Indonesia,2011,92.811913
+country,Indonesia,2014,95.116219
+country,Indonesia,2015,95.437683
+country,Iran,1976,36.518398
+country,Iran,1986,52.319759
+country,Iran,1991,65.531403
+country,Iran,1996,73.060249
+country,Iran,2002,77
+country,Iran,2005,82.4412
+country,Iran,2006,82.331322
+country,Iran,2008,82.962303
+country,Iran,2012,83.625992
+country,Iran,2013,84.626801
+country,Iran,2015,87.172531
+country,Iraq,2000,74.0522
+country,Iraq,2014,79.5187
+country,Iraq,2015,79.721764
+country,Ireland,2003,99
+country,Israel,1983,91.751411
+country,Israel,2004,97.099998
+country,Italy,1820,22
+country,Italy,1870,32
+country,Italy,1981,96.460541
+country,Italy,2001,98.416618
+country,Italy,2011,98.848282
+country,Italy,2015,99.015793
+country,Jamaica,1999,79.92012
+country,Jamaica,2014,88.132248
+country,Jamaica,2015,88.499901
+country,Japan,2002,99
+country,Jordan,1979,66.796806
+country,Jordan,2003,89.892319
+country,Jordan,2005,91.130753
+country,Jordan,2007,92.199577
+country,Jordan,2010,92.551041
+country,Jordan,2011,95.904449
+country,Jordan,2012,97.89032
+country,Jordan,2015,98.014351
+country,Kazakhstan,1989,97.529381
+country,Kazakhstan,1999,99.512657
+country,Kazakhstan,2009,99.732407
+country,Kazakhstan,2015,99.787849
+country,Kenya,2000,82.22908
+country,Kenya,2007,72.157028
+country,Kenya,2015,78.023399
+country,Kosovo,2007,91.900002
+country,Kuwait,1975,59.564388
+country,Kuwait,1980,67.517662
+country,Kuwait,1985,74.490868
+country,Kuwait,1995,78.3955
+country,Kuwait,2005,93.27446
+country,Kuwait,2006,93.28212
+country,Kuwait,2007,93.664192
+country,Kuwait,2008,93.906212
+country,Kuwait,2012,95.513168
+country,Kuwait,2013,95.585823
+country,Kuwait,2015,96.117706
+country,Kyrgyzstan,1999,98.701607
+country,Kyrgyzstan,2009,99.241402
+country,Kyrgyzstan,2015,99.50132
+country,Laos,1995,60.251331
+country,Laos,2000,69.583122
+country,Laos,2001,68.73439
+country,Laos,2005,72.702263
+country,Laos,2015,79.867462
+country,Latvia,1989,99.452301
+country,Latvia,2000,99.746567
+country,Latvia,2011,99.895897
+country,Latvia,2015,99.892693
+country,Lebanon,2007,89.612442
+country,Lebanon,2015,94.051102
+country,Lesotho,2000,86.254433
+country,Lesotho,2009,75.800201
+country,Lesotho,2015,79.360931
+country,Liberia,1984,32.10677
+country,Liberia,1994,42.66605
+country,Liberia,2004,43.108372
+country,Liberia,2007,42.941078
+country,Liberia,2015,47.60014
+country,Libya,1984,60.164391
+country,Libya,1994,76.505203
+country,Libya,2004,85.416817
+country,Libya,2014,91.041443
+country,Libya,2015,91.38887
+country,Liechtenstein,2011,100
+country,Lithuania,1989,98.441269
+country,Lithuania,2001,99.645752
+country,Lithuania,2011,99.815598
+country,Lithuania,2015,99.82328
+country,Luxembourg,2000,100
+country,Macao,1981,90.378181
+country,Macao,2001,91.295372
+country,Macao,2006,93.499748
+country,Macao,2011,95.640038
+country,Macao,2015,96.2276
+country,Macedonia,1994,94.058746
+country,Macedonia,2002,96.128929
+country,Macedonia,2014,97.751747
+country,Macedonia,2015,97.843758
+country,Madagascar,2000,70.686172
+country,Madagascar,2009,64.480911
+country,Madagascar,2015,64.656303
+country,Malawi,1987,48.536652
+country,Malawi,1998,64.134247
+country,Malawi,2010,61.309719
+country,Malawi,2015,65.963829
+country,Malaysia,1980,69.516327
+country,Malaysia,1991,82.915367
+country,Malaysia,2000,88.687759
+country,Malaysia,2010,93.117889
+country,Malaysia,2015,94.636993
+country,Maldives,1977,82.299957
+country,Maldives,1985,92.230049
+country,Maldives,1990,96.018257
+country,Maldives,1995,96.3265
+country,Maldives,2000,96.3265
+country,Maldives,2006,98.397903
+country,Maldives,2015,99.321022
+country,Mali,1976,9.4338102
+country,Mali,1998,19.04497
+country,Mali,2003,24
+country,Mali,2006,26.17655
+country,Mali,2010,31.099751
+country,Mali,2011,33.56094
+country,Mali,2015,33.068871
+country,Malta,1985,85.653717
+country,Malta,1995,87.868698
+country,Malta,2005,92.363091
+country,Malta,2011,93.307358
+country,Malta,2015,94.066612
+country,Marshall Islands,2011,98.265083
+country,Marshall Islands,2015,98.265083
+country,Mauritania,2000,51.20768
+country,Mauritania,2007,45.50378
+country,Mauritania,2015,52.123562
+country,Mauritius,1990,79.86866
+country,Mauritius,2000,84.303093
+country,Mauritius,2011,89.24984
+country,Mauritius,2012,91.766006
+country,Mauritius,2013,91.490028
+country,Mauritius,2014,92.474762
+country,Mauritius,2015,90.616043
+country,Mexico,1900,24
+country,Mexico,1910,30
+country,Mexico,1920,35
+country,Mexico,1930,36
+country,Mexico,1940,46
+country,Mexico,1950,60
+country,Mexico,1960,65
+country,Mexico,1970,75
+country,Mexico,1979,82
+country,Mexico,1980,82.989243
+country,Mexico,1990,87.556152
+country,Mexico,2000,90.535622
+country,Mexico,2002,90.274651
+country,Mexico,2004,90.953743
+country,Mexico,2005,91.630272
+country,Mexico,2006,91.73452
+country,Mexico,2007,92.795174
+country,Mexico,2008,92.925598
+country,Mexico,2009,93.441879
+country,Mexico,2010,93.068939
+country,Mexico,2011,93.519981
+country,Mexico,2012,94.228401
+country,Mexico,2013,93.962852
+country,Mexico,2014,94.555878
+country,Mexico,2015,94.545593
+country,Micronesia,1980,89
+country,Moldova,1989,96.377548
+country,Moldova,2000,96.653801
+country,Moldova,2014,99.34346
+country,Moldova,2015,99.244392
+country,Monaco,2003,99
+country,Mongolia,2000,97.768852
+country,Mongolia,2010,98.257004
+country,Mongolia,2015,98.367638
+country,Montenegro,1981,89.635109
+country,Montenegro,1991,93.462997
+country,Montenegro,2003,97.77346
+country,Montenegro,2011,98.442207
+country,Montenegro,2015,98.719948
+country,Montserrat,1970,97
+country,Morocco,1982,30.257799
+country,Morocco,1994,41.594109
+country,Morocco,2004,52.306259
+country,Morocco,2008,55.147919
+country,Morocco,2009,56.083672
+country,Morocco,2011,67.08416
+country,Morocco,2015,71.710548
+country,Mozambique,1980,27.10178
+country,Mozambique,1997,38.707878
+country,Mozambique,2003,48.15884
+country,Mozambique,2009,50.583809
+country,Mozambique,2015,58.836552
+country,Myanmar,1983,78.570412
+country,Myanmar,2000,89.941757
+country,Myanmar,2014,92.923157
+country,Myanmar,2015,93.09005
+country,Namibia,1991,75.816582
+country,Namibia,2001,85.041283
+country,Namibia,2007,76.486588
+country,Namibia,2011,89.400993
+country,Namibia,2015,90.820503
+country,Nepal,1981,20.573669
+country,Nepal,1991,32.97559
+country,Nepal,2001,48.608971
+country,Nepal,2011,59.627251
+country,Nepal,2015,64.663643
+country,Netherlands,2003,99
+country,New Caledonia,1976,91.300369
+country,New Caledonia,1989,93.080627
+country,New Caledonia,1996,96.137917
+country,New Caledonia,2014,96.806671
+country,New Caledonia,2015,96.93782
+country,New Zealand,2003,99
+country,Nicaragua,1920,39
+country,Nicaragua,1930,39
+country,Nicaragua,1940,38
+country,Nicaragua,1950,38
+country,Nicaragua,1960,47
+country,Nicaragua,1970,57
+country,Nicaragua,1971,57
+country,Nicaragua,1972,58
+country,Nicaragua,1973,58
+country,Nicaragua,1974,59
+country,Nicaragua,1975,59
+country,Nicaragua,1976,59
+country,Nicaragua,1977,60
+country,Nicaragua,1978,60
+country,Nicaragua,1979,61
+country,Nicaragua,1980,61
+country,Nicaragua,1981,61
+country,Nicaragua,1982,62
+country,Nicaragua,1983,62
+country,Nicaragua,1984,63
+country,Nicaragua,1985,63
+country,Nicaragua,1986,63
+country,Nicaragua,1987,64
+country,Nicaragua,1988,64
+country,Nicaragua,1989,64
+country,Nicaragua,1990,65
+country,Nicaragua,1991,65
+country,Nicaragua,1992,65
+country,Nicaragua,1993,66
+country,Nicaragua,1994,66
+country,Nicaragua,1995,67
+country,Nicaragua,1996,67
+country,Nicaragua,1997,67
+country,Nicaragua,1998,68
+country,Nicaragua,1999,68
+country,Nicaragua,2000,66
+country,Nicaragua,2001,76.677132
+country,Nicaragua,2005,78.002983
+country,Nicaragua,2015,82.471848
+country,Niger,2001,14.37604
+country,Niger,2005,28.672421
+country,Niger,2012,15.4567
+country,Niger,2015,19.1026
+country,Nigeria,1991,55.446751
+country,Nigeria,2003,54.773178
+country,Nigeria,2008,51.07766
+country,Nigeria,2015,59.568081
+country,Niue,2011,95
+country,North Korea,2008,99.99826
+country,North Korea,2015,99.999237
+country,Northern Mariana Islands,1980,97
+country,Norway,2011,100
+country,Oman,2003,81.363312
+country,Oman,2008,86.62114
+country,Oman,2010,87.201721
+country,Oman,2014,91.981201
+country,Oman,2015,93.971649
+country,Pakistan,1981,25.725189
+country,Pakistan,1998,42.69931
+country,Pakistan,2005,49.873638
+country,Pakistan,2006,54.151211
+country,Pakistan,2008,55.526371
+country,Pakistan,2009,54.892639
+country,Pakistan,2010,55.375191
+country,Pakistan,2011,54.738022
+country,Pakistan,2012,56.764339
+country,Pakistan,2013,55.59499
+country,Pakistan,2015,56.440311
+country,Palau,1980,91.921417
+country,Palau,1994,94.433296
+country,Palau,2004,96.989799
+country,Palau,2013,99.523972
+country,Palau,2015,99.523972
+country,Palestine,1997,86.062889
+country,Palestine,2004,92.279968
+country,Palestine,2006,93.449966
+country,Palestine,2007,93.882141
+country,Palestine,2008,94.058647
+country,Palestine,2009,94.599167
+country,Palestine,2010,94.932007
+country,Palestine,2011,95.267242
+country,Palestine,2012,95.913757
+country,Palestine,2013,96.284859
+country,Palestine,2014,96.428421
+country,Palestine,2015,96.668037
+country,Panama,1900,17
+country,Panama,1910,27
+country,Panama,1920,42
+country,Panama,1930,46
+country,Panama,1940,58
+country,Panama,1950,67
+country,Panama,1960,73
+country,Panama,1970,79
+country,Panama,1971,80
+country,Panama,1972,80
+country,Panama,1973,81
+country,Panama,1974,81
+country,Panama,1975,82
+country,Panama,1976,83
+country,Panama,1977,83
+country,Panama,1978,84
+country,Panama,1979,84
+country,Panama,1980,88.071739
+country,Panama,1990,88.779861
+country,Panama,2000,91.89962
+country,Panama,2010,94.094116
+country,Panama,2015,95.038231
+country,Papua New Guinea,2000,57.343262
+country,Papua New Guinea,2014,63.096088
+country,Papua New Guinea,2015,63.433491
+country,Paraguay,1900,31
+country,Paraguay,1910,38
+country,Paraguay,1920,45
+country,Paraguay,1930,52
+country,Paraguay,1940,59
+country,Paraguay,1950,66
+country,Paraguay,1960,73
+country,Paraguay,1970,80
+country,Paraguay,1971,80
+country,Paraguay,1972,81
+country,Paraguay,1973,82
+country,Paraguay,1974,82
+country,Paraguay,1975,83
+country,Paraguay,1976,84
+country,Paraguay,1977,84
+country,Paraguay,1978,85
+country,Paraguay,1979,85
+country,Paraguay,1980,86
+country,Paraguay,1981,86
+country,Paraguay,1982,87
+country,Paraguay,1992,90.27182
+country,Paraguay,2007,94.55822
+country,Paraguay,2008,93.292084
+country,Paraguay,2009,93.754242
+country,Paraguay,2010,93.870918
+country,Paraguay,2014,94.616722
+country,Paraguay,2015,95.53611
+country,Peru,1900,24
+country,Peru,1910,29
+country,Peru,1920,33
+country,Peru,1930,37
+country,Peru,1940,42
+country,Peru,1950,51
+country,Peru,1960,60
+country,Peru,1970,72
+country,Peru,1979,79
+country,Peru,1980,79
+country,Peru,1981,81.918457
+country,Peru,1993,87.150627
+country,Peru,2004,87.669853
+country,Peru,2005,87.908669
+country,Peru,2006,88.699341
+country,Peru,2007,89.590813
+country,Peru,2012,93.841721
+country,Peru,2014,93.707947
+country,Peru,2015,94.374352
+country,Philippines,1980,83.31723
+country,Philippines,1990,93.573898
+country,Philippines,2000,92.60006
+country,Philippines,2003,92.590691
+country,Philippines,2008,95.420097
+country,Philippines,2013,96.398003
+country,Philippines,2015,96.618027
+country,Poland,1978,98.742737
+country,Poland,1994,99.402367
+country,Poland,2004,99.617943
+country,Poland,2014,99.774109
+country,Poland,2015,99.787422
+country,Portugal,1981,79.435608
+country,Portugal,1991,87.947853
+country,Portugal,2011,94.477051
+country,Portugal,2015,95.428108
+country,Puerto Rico,1980,86.746063
+country,Puerto Rico,1990,89.622498
+country,Puerto Rico,2004,90.529343
+country,Puerto Rico,2010,91.965233
+country,Puerto Rico,2015,93.329422
+country,Qatar,1986,75.63504
+country,Qatar,1997,83.262161
+country,Qatar,2004,88.962387
+country,Qatar,2007,93.082741
+country,Qatar,2008,93.989731
+country,Qatar,2009,94.724289
+country,Qatar,2010,96.283737
+country,Qatar,2011,96.406868
+country,Qatar,2012,96.678589
+country,Qatar,2013,97.477852
+country,Qatar,2014,97.746689
+country,Qatar,2015,97.757088
+country,Romania,1992,96.709976
+country,Romania,2002,97.297592
+country,Romania,2011,98.604286
+country,Romania,2015,98.757027
+country,Russia,1820,8
+country,Russia,1870,15
+country,Russia,1989,97.986053
+country,Russia,2002,99.440971
+country,Russia,2010,99.684273
+country,Russia,2015,99.719566
+country,Rwanda,1978,38.243431
+country,Rwanda,1991,57.853489
+country,Rwanda,2000,64.888603
+country,Rwanda,2010,65.852272
+country,Rwanda,2012,68.331032
+country,Rwanda,2015,71.2435
+country,Saint Helena,1987,97
+country,Saint Kitts and Nevis,2003,97.800003
+country,Saint Lucia,2001,90.099998
+country,Saint Pierre and Miquelon,1982,99
+country,Saint Vincent and the Grenadines,1970,95.632156
+country,Samoa,1991,97.944328
+country,Samoa,2004,98.540482
+country,Samoa,2011,98.973259
+country,Samoa,2015,99.015007
+country,San Marino,2011,96
+country,Sao Tome and Principe,1981,57.324261
+country,Sao Tome and Principe,1991,73.242416
+country,Sao Tome and Principe,2001,84.908508
+country,Sao Tome and Principe,2008,69.536392
+country,Sao Tome and Principe,2012,90.143097
+country,Sao Tome and Principe,2015,91.747108
+country,Saudi Arabia,1992,70.821648
+country,Saudi Arabia,2000,79.350937
+country,Saudi Arabia,2004,82.857742
+country,Saudi Arabia,2013,94.426338
+country,Saudi Arabia,2015,94.842369
+country,Senegal,1988,26.868851
+country,Senegal,2002,39.275249
+country,Senegal,2006,41.891151
+country,Senegal,2009,49.695129
+country,Senegal,2011,52.05196
+country,Senegal,2013,42.817501
+country,Senegal,2015,55.624851
+country,Serbia,2003,96.39724
+country,Serbia,2011,97.96241
+country,Serbia,2015,98.002892
+country,Seychelles,1987,84.229218
+country,Seychelles,1994,87.81115
+country,Seychelles,2002,91.836456
+country,Seychelles,2010,93.954231
+country,Seychelles,2015,95.321083
+country,Sierra Leone,2004,34.82679
+country,Sierra Leone,2014,47.186241
+country,Sierra Leone,2015,48.4319
+country,Singapore,1980,82.906052
+country,Singapore,1990,89.096001
+country,Singapore,2000,92.5494
+country,Singapore,2010,95.85733
+country,Singapore,2011,96.179337
+country,Singapore,2012,96.36306
+country,Singapore,2013,96.540154
+country,Singapore,2014,96.71666
+country,Singapore,2015,96.774628
+country,Slovakia,2004,99.599998
+country,Slovenia,1991,99.524521
+country,Slovenia,2004,99.651787
+country,Slovenia,2014,99.710052
+country,Slovenia,2015,99.71476
+country,Solomon Islands,1999,76.599998
+country,Solomon Islands,2011,84.099998
+country,Somalia,2001,37.799999
+country,South Africa,1980,76.200493
+country,South Africa,1996,82.4021
+country,South Africa,2007,88.717247
+country,South Africa,2009,92.894859
+country,South Africa,2010,92.877319
+country,South Africa,2011,93.102142
+country,South Africa,2012,93.729469
+country,South Africa,2014,94.1399
+country,South Africa,2015,94.597939
+country,South Korea,2008,97.965942
+country,South Sudan,2008,26.83128
+country,South Sudan,2015,31.97625
+country,Spain,1820,20
+country,Spain,1870,30
+country,Spain,1981,92.809769
+country,Spain,1991,96.494972
+country,Spain,2004,97.165123
+country,Spain,2005,97.750687
+country,Spain,2007,97.938843
+country,Spain,2008,97.630608
+country,Spain,2009,97.679268
+country,Spain,2010,97.748901
+country,Spain,2011,97.783752
+country,Spain,2012,97.894539
+country,Spain,2013,98.079132
+country,Spain,2014,98.093979
+country,Spain,2015,98.11451
+country,Sri Lanka,1981,86.777924
+country,Sri Lanka,2001,90.682747
+country,Sri Lanka,2006,90.80883
+country,Sri Lanka,2008,90.557953
+country,Sri Lanka,2010,91.181358
+country,Sri Lanka,2015,92.614166
+country,Sudan,2000,61.345871
+country,Sudan,2008,53.51738
+country,Sudan,2015,58.601318
+country,Suriname,2004,89.598061
+country,Suriname,2008,94.620941
+country,Suriname,2010,94.675751
+country,Suriname,2015,95.538986
+country,Swaziland,1976,55.325039
+country,Swaziland,1986,67.23938
+country,Swaziland,2000,81.660698
+country,Swaziland,2010,83.098289
+country,Swaziland,2015,87.470192
+country,Sweden,1820,75
+country,Sweden,1870,80
+country,Sweden,2003,99
+country,Switzerland,2003,99
+country,Syria,1981,55.654499
+country,Syria,2002,82.888252
+country,Syria,2004,80.844521
+country,Syria,2014,85.915817
+country,Syria,2015,86.303932
+country,Taiwan,2003,96.099998
+country,Tajikistan,1989,97.694023
+country,Tajikistan,2000,99.451248
+country,Tajikistan,2014,99.76841
+country,Tajikistan,2015,99.781052
+country,Tanzania,1988,59.1138
+country,Tanzania,2002,69.430901
+country,Tanzania,2010,67.800697
+country,Tanzania,2012,78.100594
+country,Tanzania,2015,80.359497
+country,Thailand,1980,87.981758
+country,Thailand,2000,92.646538
+country,Thailand,2005,93.506477
+country,Thailand,2010,96.430908
+country,Thailand,2013,93.702072
+country,Thailand,2015,93.983017
+country,Timor,2001,37.599998
+country,Timor,2007,50.599998
+country,Timor,2010,58.308979
+country,Timor,2015,64.066139
+country,Togo,2000,53.177601
+country,Togo,2006,56.888371
+country,Togo,2009,57.09338
+country,Togo,2011,60.409939
+country,Togo,2015,66.53759
+country,Tonga,1976,99.592461
+country,Tonga,1996,98.905373
+country,Tonga,2006,99.018463
+country,Tonga,2011,99.385529
+country,Tonga,2015,99.397858
+country,Trinidad and Tobago,1980,94.970322
+country,Trinidad and Tobago,1990,96.938553
+country,Trinidad and Tobago,2004,98.288513
+country,Trinidad and Tobago,2014,98.919487
+country,Trinidad and Tobago,2015,98.969582
+country,Tunisia,1984,48.190701
+country,Tunisia,1994,59.06181
+country,Tunisia,2004,74.296997
+country,Tunisia,2007,77.190399
+country,Tunisia,2008,77.561127
+country,Tunisia,2010,79.130577
+country,Tunisia,2011,79.653908
+country,Tunisia,2012,80.21875
+country,Tunisia,2015,81.054192
+country,Turkey,1975,61.627682
+country,Turkey,1980,65.694344
+country,Turkey,1985,75.968239
+country,Turkey,1990,79.232452
+country,Turkey,2004,87.365494
+country,Turkey,2005,88.229057
+country,Turkey,2006,88.119392
+country,Turkey,2007,88.655899
+country,Turkey,2009,90.816719
+country,Turkey,2010,92.660599
+country,Turkey,2011,94.106087
+country,Turkey,2012,94.919746
+country,Turkey,2013,95.25666
+country,Turkey,2014,95.439629
+country,Turkey,2015,95.688103
+country,Turkmenistan,1995,98.77832
+country,Turkmenistan,2014,99.672852
+country,Turkmenistan,2015,99.692932
+country,Turks and Caicos Islands,1970,98
+country,Uganda,1991,56.10738
+country,Uganda,2002,68.142509
+country,Uganda,2006,71.373138
+country,Uganda,2010,73.211884
+country,Uganda,2012,70.198219
+country,Uganda,2015,73.809837
+country,Ukraine,2001,99.430412
+country,Ukraine,2014,99.753471
+country,Ukraine,2015,99.764107
+country,United Arab Emirates,1975,53.514881
+country,United Arab Emirates,1985,71.235298
+country,United Arab Emirates,2005,90.033852
+country,United Arab Emirates,2015,92.986366
+country,United Kingdom,1820,53
+country,United Kingdom,1870,76
+country,United Kingdom,2003,99
+country,United States,1870,80
+country,United States,1880,83
+country,United States,1890,86.699997
+country,United States,1900,89.300003
+country,United States,1910,92.300003
+country,United States,1920,94
+country,United States,1930,95.699997
+country,United States,1940,97.099998
+country,United States,1947,97.300003
+country,United States,1950,96.800003
+country,United States,1952,97.5
+country,United States,1959,97.800003
+country,United States,1969,99
+country,United States,1979,99.400002
+country,United States,2003,99
+country,Uruguay,1900,59
+country,Uruguay,1910,65
+country,Uruguay,1920,70
+country,Uruguay,1930,76
+country,Uruguay,1940,81
+country,Uruguay,1950,86
+country,Uruguay,1960,89
+country,Uruguay,1970,93
+country,Uruguay,1971,93
+country,Uruguay,1972,93
+country,Uruguay,1973,93
+country,Uruguay,1974,94
+country,Uruguay,1975,93.861069
+country,Uruguay,1985,95.379982
+country,Uruguay,1996,96.781807
+country,Uruguay,2006,97.789627
+country,Uruguay,2007,97.863892
+country,Uruguay,2008,98.163559
+country,Uruguay,2009,98.267899
+country,Uruguay,2010,98.072708
+country,Uruguay,2011,98.335899
+country,Uruguay,2012,98.395943
+country,Uruguay,2013,98.363869
+country,Uruguay,2014,98.435928
+country,Uruguay,2015,98.442101
+country,Uzbekistan,2000,98.642578
+country,Uzbekistan,2013,99.994858
+country,Uzbekistan,2014,99.980553
+country,Uzbekistan,2015,99.995193
+country,Vanuatu,1979,52.87392
+country,Vanuatu,1994,68.46003
+country,Vanuatu,1999,74
+country,Vanuatu,2004,78.080978
+country,Vanuatu,2014,84.510811
+country,Vanuatu,2015,85.058678
+country,Vatican,2011,100
+country,Venezuela,1900,28
+country,Venezuela,1910,29
+country,Venezuela,1920,32
+country,Venezuela,1930,36
+country,Venezuela,1940,42
+country,Venezuela,1950,51
+country,Venezuela,1960,62
+country,Venezuela,1970,76
+country,Venezuela,1971,77
+country,Venezuela,1972,78
+country,Venezuela,1973,79
+country,Venezuela,1974,80
+country,Venezuela,1975,80
+country,Venezuela,1976,81
+country,Venezuela,1977,82
+country,Venezuela,1978,83
+country,Venezuela,1979,83
+country,Venezuela,1980,84
+country,Venezuela,1981,84.732201
+country,Venezuela,1990,89.825249
+country,Venezuela,2001,92.979828
+country,Venezuela,2007,95.15464
+country,Venezuela,2009,95.511993
+country,Venezuela,2011,94.770218
+country,Venezuela,2015,95.399246
+country,Vietnam,1979,83.825943
+country,Vietnam,1989,87.596451
+country,Vietnam,1999,90.278297
+country,Vietnam,2000,90.156128
+country,Vietnam,2009,93.520447
+country,Vietnam,2015,94.514267
+country,Virgin Islands,2005,90
+country,Wallis and Futuna,1969,50
+country,Yemen,1994,37.09
+country,Yemen,2004,54.199181
+country,Yemen,2014,68.789421
+country,Yemen,2015,69.961952
+country,Zambia,1990,64.99826
+country,Zambia,1999,68.001793
+country,Zambia,2002,69.149223
+country,Zambia,2007,61.428291
+country,Zambia,2010,83.007668
+country,Zambia,2015,85.117264
+country,Zimbabwe,1982,77.794167
+country,Zimbabwe,1992,83.512581
+country,Zimbabwe,2011,83.58271
+country,Zimbabwe,2015,86.873482

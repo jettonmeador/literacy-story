@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two centuries of learning to read · Tideline Learning Studio</title>
+<meta name="description" content="An interactive data story about the share of the world's adults who can read, from 1820 to 2016, using Our World in Data's literacy estimates.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="story.css">
+</head>
+<body class="tl-base">
+<a class="skip-link" href="#explore">Skip to the explore tool</a>
+
+<header class="tl-nav">
+  <div class="tl-nav__inner">
+    <a class="tl-nav__brand" href="#top"><img src="assets/logo-lockup.svg" alt="Tideline Learning Studio" width="210" height="64"></a>
+    <ul class="tl-nav__links">
+      <li><a class="tl-nav__link" href="#top" aria-current="page">Story</a></li>
+      <li><a class="tl-nav__link" href="#about">About the data</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <header class="intro">
+    <span class="tl-label">Data story · World history</span>
+    <h1 class="tl-h1">Two centuries of learning to read</h1>
+    <p class="tl-lead">In <span data-y="World|1820">1820</span>, reading was a skill for a small minority of the world's adults. By <span data-y="World|2016">2016</span>, most adults could read. Scroll to see how that happened, and how differently it happened from place to place.</p>
+    <hr class="tl-accent-rule">
+    <p class="tl-small intro__how">Scroll or press Tab to move through 5 steps. The chart stays on screen and changes with each step. Every step has a Show table button with the numbers behind the chart.</p>
+  </header>
+
+  <section class="scrolly" aria-label="The story, in 5 steps">
+    <figure class="scrolly__figure" id="figure">
+      <div class="chart" id="chart">
+        <svg id="chart-svg" role="img" aria-labelledby="chart-title chart-summary" focusable="false">
+          <title id="chart-title">Line chart: share of adults who can read, 1820 to 2016</title>
+        </svg>
+      </div>
+      <figcaption class="chart__caption">
+        <span class="chart__axis-title">Share of adults (15+) who can read and write</span>
+        <span class="chart__note">Dots are estimates. Dashed lines join estimates more than 20 years apart.</span>
+      </figcaption>
+      <p class="visually-hidden" id="chart-summary" aria-live="polite"></p>
+    </figure>
+
+    <ol class="steps" id="steps">
+      <li class="step" data-step="1" id="step-1">
+        <div class="step__card">
+          <span class="tl-label">Step 1 of 5 · The starting point</span>
+          <p class="big-number" aria-hidden="true"><span data-v="World|1820">12%</span></p>
+          <p class="step__lead">In <span data-y="World|1820">1820</span>, about <span data-v="World|1820">12%</span> of the world's adults could read and write.</p>
+          <p>That's roughly <span data-v="World|1820" data-fmt="n">12</span> people in every 100. Reading was a skill for a small minority, mostly in a few parts of Europe and North America.</p>
+          <p class="step__summary"><strong>Chart summary:</strong> <span class="summary-text"></span></p>
+          <button class="tl-btn tl-btn--secondary tl-btn--sm" type="button" data-table="1">Show table</button>
+        </div>
+      </li>
+
+      <li class="step" data-step="2" id="step-2">
+        <div class="step__card">
+          <span class="tl-label">Step 2 of 5 · 1820 to 1900</span>
+          <p class="step__lead">For most of the 1800s, change was slow.</p>
+          <p>By <span data-y="World|1900">1900</span>, the share had reached <span data-v="World|1900">21%</span>. Most of the world's adults still couldn't read.</p>
+          <p>Estimates for this period are rough. There are none between <span data-y="World|1820">1820</span> and <span data-y="World|1870">1870</span>, so a dashed line joins the two.</p>
+          <p class="step__summary"><strong>Chart summary:</strong> <span class="summary-text"></span></p>
+          <button class="tl-btn tl-btn--secondary tl-btn--sm" type="button" data-table="2">Show table</button>
+        </div>
+      </li>
+
+      <li class="step" data-step="3" id="step-3">
+        <div class="step__card">
+          <span class="tl-label">Step 3 of 5 · <span data-y="World|1900">1900</span> to <span data-y="World|2016">2016</span></span>
+          <p class="step__lead">In the 1900s, the line turns sharply upward.</p>
+          <p>As more countries built public school systems, the share rose from <span data-v="World|1900">21%</span> in <span data-y="World|1900">1900</span> to <span data-v="World|1910">26%</span> in <span data-y="World|1910">1910</span>. By <span data-y="World|1950">1950</span>, <span data-v="World|1950">56%</span> of adults could read: the first estimate above half.</p>
+          <p>In <span data-y="World|2016">2016</span>, the latest year in this data, the figure was <span data-v="World|2016">86%</span>.</p>
+          <aside class="tl-callout tl-callout--tip step__callout">
+            <span class="tl-callout__title">Read with care</span>
+            <p>Estimates up to <span data-y="World|1940">1940</span> come from one study, and from <span data-y="World|1950">1950</span> on from UNESCO. Part of the jump between <span data-y="World|1940">1940</span> and <span data-y="World|1950">1950</span> may come from the change of source.</p>
+          </aside>
+          <p class="step__summary"><strong>Chart summary:</strong> <span class="summary-text"></span></p>
+          <button class="tl-btn tl-btn--secondary tl-btn--sm" type="button" data-table="3">Show table</button>
+        </div>
+      </li>
+
+      <li class="step" data-step="4" id="step-4">
+        <div class="step__card">
+          <span class="tl-label">Step 4 of 5 · Different starting points</span>
+          <p class="step__lead">The world average hides very different stories.</p>
+          <p>In <span data-y="Mexico|1900">1900</span>, <span data-v="United States|1900">89%</span> of adults in the United States could read, compared with <span data-v="Mexico|1900">24%</span> in Mexico and <span data-v="Haiti|1900">8%</span> in Haiti.</p>
+          <p>Mexico closed most of that gap: by <span data-y="Mexico|2015">2015</span>, <span data-v="Mexico|2015">95%</span> of its adults could read. Haiti's climb started later and is still under way, at <span data-v="Haiti|2015">61%</span> in <span data-y="Haiti|2015">2015</span>.</p>
+          <p class="step__summary"><strong>Chart summary:</strong> <span class="summary-text"></span></p>
+          <button class="tl-btn tl-btn--secondary tl-btn--sm" type="button" data-table="4">Show table</button>
+        </div>
+      </li>
+
+      <li class="step step--explore" data-step="5" id="step-5">
+        <div class="step__card" id="explore" tabindex="-1">
+          <span class="tl-label">Step 5 of 5 · Explore</span>
+          <p class="step__lead">Now it's your turn. Pick up to 3 countries to compare with the world.</p>
+          <p class="tl-small">Some countries have estimates for only a few years, so look at the dots. A single dot means there's only one estimate.</p>
+
+          <fieldset class="picker">
+            <legend class="tl-label-text">Pick up to 3 countries</legend>
+            <label class="tl-label-text picker__search-label" for="country-search">Search countries</label>
+            <input class="tl-input" type="search" id="country-search" autocomplete="off" spellcheck="false" aria-describedby="picker-status" aria-controls="country-list">
+            <div class="picker__list" id="country-list" tabindex="-1"></div>
+            <p class="tl-hint picker__status" id="picker-status" aria-live="polite"></p>
+          </fieldset>
+
+          <div class="picked" id="picked" aria-label="Your countries"></div>
+
+          <p class="step__summary"><strong>Chart summary:</strong> <span class="summary-text"></span></p>
+          <button class="tl-btn tl-btn--secondary tl-btn--sm" type="button" data-table="5">Show table</button>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="about__inner">
+      <h2 class="tl-h2" id="about-h">About the data</h2>
+      <p>The world line uses Our World in Data's global literacy series. It's built from OECD estimates for <span data-y="World|1820">1820</span> to <span data-y="World|1940">1940</span> and from UNESCO reports after that. Country lines use Our World in Data's cross-country series, which combines World Bank (UNESCO Institute for Statistics), CIA World Factbook, OxLAD, US National Center for Education Statistics and other historical estimates.</p>
+      <p>Literacy here means the share of people aged 15 and older who can read and write. Countries measure this in different ways, often by asking people whether they can read, so small year-to-year changes shouldn't be over-read.</p>
+      <p>The latest values in this copy of the data are for <span data-y="World|2016">2016</span> (world) and <span data-y="Mexico|2015">2015</span> (countries).</p>
+      <div class="tl-callout">
+        <span class="tl-callout__title">Source and license</span>
+        <p>Data: Our World in Data, “Global literacy since 1800 (OWID based on OECD &amp; UNESCO (2019))” and “Cross-country literacy rates (World Bank, CIA World Factbook, and other sources)”, from the <a href="https://github.com/owid/owid-datasets">owid/owid-datasets</a> repository. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. See <a href="https://ourworldindata.org/literacy">ourworldindata.org/literacy</a>.</p>
+        <p><a href="data/literacy.csv" download>Download the CSV used on this page</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="tl-small">Made by Tideline Learning Studio. Data by Our World in Data, CC BY 4.0.</p>
+</footer>
+
+<dialog class="table-dialog" id="table-dialog" aria-labelledby="table-dialog-title">
+  <div class="table-dialog__head">
+    <h2 class="tl-h4" id="table-dialog-title">Table</h2>
+    <button class="tl-btn tl-btn--secondary tl-btn--sm" type="button" id="table-dialog-close">Close table</button>
+  </div>
+  <div class="table-dialog__body" id="table-dialog-body"></div>
+</dialog>
+
+<script src="data/literacy-csv.js"></script>
+<script src="story.js"></script>
+</body>
+</html>

@@ -1,1 +1,38 @@
-# literacy-story
+# Two centuries of learning to read
+
+An interactive data story about the share of the world's adults who can read, from 1820 to 2016. Made by Tideline Learning Studio for teacher professional development and high school world history classes.
+
+Open `index.html` in a browser. It works straight from disk; no build step or server is needed.
+
+## The story
+
+A scroll-driven story in 5 steps around one line chart that stays on screen:
+
+1. The starting point: the 1820 world value as a big number.
+2. The line draws itself forward to 1900.
+3. The line continues to 2016, with notes at 1910 and 1950.
+4. The United States, Mexico and Haiti: very different starting points.
+5. Explore: learners pick up to 3 countries from a searchable list.
+
+Every chart state has a one-sentence summary (shown under each step and announced to screen readers) and a Show table button.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html`, `story.css`, `story.js` | The page. Plain HTML, CSS and JavaScript with inline SVG. No libraries. |
+| `tokens.css`, `components.css`, `CLAUDE.md`, `scripts/check.cjs` | Copied unchanged from the Tideline brand kit (`jettonmeador/brand-kit` at `5a81e44`). |
+| `assets/logo-lockup.svg`, `favicon.*` | Brand assets, also from the brand kit. |
+| `data/` | The CSV, its source files and a note on source and license. See `data/README.md`. |
+| `data/NUMBERS.md` | Every number on the page and the CSV row it comes from. |
+| `scripts/build-data.cjs` | Builds `data/literacy.csv` from the OWID source files. |
+| `scripts/audit-numbers.cjs` | Fails if any number on the page doesn't trace to the CSV. |
+
+## Checks
+
+```bash
+npm install
+npm test            # brand check (contrast, phone width, tokens) and number audit
+```
+
+Data: Our World in Data, CC BY 4.0.
