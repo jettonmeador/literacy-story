@@ -29,7 +29,7 @@ The **For teachers** section on the page has learning goals, a discussion questi
 | `index.html`, `story.css`, `story.js` | The story page. Plain HTML, CSS and JavaScript with inline SVG. No libraries. |
 | `worksheet.html`, `worksheet.js` | The printable student worksheet. |
 | `data.js` | Shared data helpers: parses the CSV and fills every number on both pages from it. |
-| `tokens.css`, `components.css`, `CLAUDE.md`, `scripts/check.cjs` | Copied unchanged from the Tideline brand kit (`jettonmeador/brand-kit` at `5a81e44`). |
+| `tokens.css`, `components.css`, `CLAUDE.md`, `scripts/check.cjs` | From the Tideline brand kit (`jettonmeador/brand-kit`). `tokens.css` and `CLAUDE.md` include the new chart tokens from its `claude/chart-tokens` branch. |
 | `assets/logo-lockup.svg`, `favicon.*` | Brand assets, also from the brand kit. |
 | `data/` | The CSV, the OWID download it's built from, and a note on source and license. See `data/README.md`. |
 | `data/NUMBERS.md` | Every number on the page and the CSV row it comes from. |

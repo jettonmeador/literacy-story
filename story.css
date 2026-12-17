@@ -1,21 +1,7 @@
 /* =====================================================================
    Two centuries of learning to read · page styles
-   Tokens only (see tokens.css). The custom properties below are
-   aliases of --tl-* tokens so chart roles have one place to change.
+   Tokens only (see tokens.css). Chart colors use the --tl-chart-* roles.
    ===================================================================== */
-
-:root {
-  --chart-world: var(--tl-color-teal);
-  --chart-highlight: var(--tl-color-ink);
-  --chart-other: var(--tl-color-line-strong);
-  --chart-marker: var(--tl-color-gold);
-  --chart-grid: var(--tl-color-rule);
-  --chart-axis: var(--tl-text-muted);
-  --chart-label-other: var(--tl-text-muted);
-  /* The line draw is 6 x the base motion step, so it drops to 0 with reduced motion. */
-  --story-draw-steps: 6;
-  --nav-height: 68px;
-}
 
 .visually-hidden {
   position: absolute !important;
@@ -131,32 +117,32 @@
 }
 
 /* ---------- Chart marks (SVG) ---------- */
-.c-grid { stroke: var(--chart-grid); stroke-width: 1; shape-rendering: crispEdges; }
-.c-baseline { stroke: var(--chart-axis); stroke-width: 1; shape-rendering: crispEdges; }
-.c-tick { fill: var(--chart-axis); font-family: var(--tl-font-body); font-size: var(--tl-text-xs); font-variant-numeric: tabular-nums; }
+.c-grid { stroke: var(--tl-chart-grid); stroke-width: 1; shape-rendering: crispEdges; }
+.c-baseline { stroke: var(--tl-chart-axis); stroke-width: 1; shape-rendering: crispEdges; }
+.c-tick { fill: var(--tl-chart-axis); font-family: var(--tl-font-body); font-size: var(--tl-text-xs); font-variant-numeric: tabular-nums; }
 .c-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .c-line--gap { stroke-dasharray: 3 5; }
-.c-world .c-line { stroke: var(--chart-world); stroke-width: 3; }
-.c-world .c-dot { fill: var(--chart-world); }
-.c-other .c-line { stroke: var(--chart-other); }
-.c-other .c-dot { fill: var(--chart-other); }
-.c-highlight .c-line { stroke: var(--chart-highlight); stroke-width: 2.5; }
-.c-highlight .c-dot { fill: var(--chart-highlight); }
-.c-marker { fill: var(--chart-marker); stroke: var(--chart-highlight); stroke-width: 2; }
-.c-dot-start { fill: var(--chart-world); stroke: var(--tl-bg); stroke-width: 2; }
-.c-leader { stroke: var(--chart-grid); stroke-width: 1; }
+.c-world .c-line { stroke: var(--tl-chart-primary); stroke-width: 3; }
+.c-world .c-dot { fill: var(--tl-chart-primary); }
+.c-other .c-line { stroke: var(--tl-chart-other); }
+.c-other .c-dot { fill: var(--tl-chart-other); }
+.c-highlight .c-line { stroke: var(--tl-chart-highlight); stroke-width: 2.5; }
+.c-highlight .c-dot { fill: var(--tl-chart-highlight); }
+.c-marker { fill: var(--tl-chart-marker); stroke: var(--tl-chart-highlight); stroke-width: 2; }
+.c-dot-start { fill: var(--tl-chart-primary); stroke: var(--tl-bg); stroke-width: 2; }
+.c-leader { stroke: var(--tl-chart-grid); stroke-width: 1; }
 
 .c-label { font-family: var(--tl-font-body); font-size: var(--tl-text-sm); }
 .c-label__name { font-weight: var(--tl-weight-semibold); }
 .c-label__value { font-size: var(--tl-text-xs); }
-.c-label--world { fill: var(--chart-world); }
-.c-label--highlight { fill: var(--chart-highlight); }
-.c-label--other { fill: var(--chart-label-other); }
+.c-label--world { fill: var(--tl-chart-primary); }
+.c-label--highlight { fill: var(--tl-chart-highlight); }
+.c-label--other { fill: var(--tl-chart-label-other); }
 
 .c-annot { font-family: var(--tl-font-body); font-size: var(--tl-text-xs); fill: var(--tl-text); }
 .c-annot__year { font-weight: var(--tl-weight-semibold); }
-.c-annot-ring { fill: var(--tl-bg); stroke: var(--chart-world); stroke-width: 2; }
-.c-annot-leader { stroke: var(--chart-axis); stroke-width: 1; }
+.c-annot-ring { fill: var(--tl-bg); stroke: var(--tl-chart-primary); stroke-width: 2; }
+.c-annot-leader { stroke: var(--tl-chart-axis); stroke-width: 1; }
 
 .c-tip-ring { fill: none; stroke: var(--tl-focus); stroke-width: 2; pointer-events: none; }
 .chart svg { touch-action: pan-y; }
@@ -175,6 +161,8 @@
   white-space: nowrap;
 }
 .chart-tip[hidden] { display: none; }
+.chart-tip { gap: var(--tl-space-2); }
+.chart-tip__row { display: flex; flex-direction: column; }
 .chart-tip__place { font-weight: var(--tl-weight-semibold); }
 .chart-tip__value { color: var(--tl-text-muted); font-variant-numeric: tabular-nums; }
 
@@ -220,8 +208,9 @@
 }
 .picked__item.is-highlight { border-color: var(--tl-border-control); box-shadow: inset 3px 0 0 var(--tl-accent); }
 .picked__name { font-weight: var(--tl-weight-semibold); margin-right: auto; }
-.picked__swatch { width: 18px; height: 3px; flex: none; background: var(--chart-other); }
-.is-highlight .picked__swatch { background: var(--chart-highlight); }
+.picked__meta { flex-basis: 100%; font-size: var(--tl-text-sm); color: var(--tl-text-muted); }
+.picked__swatch { width: 18px; height: 3px; flex: none; background: var(--tl-chart-other); }
+.is-highlight .picked__swatch { background: var(--tl-chart-highlight); }
 .picked__btns { display: flex; gap: var(--tl-space-2); }
 .picked__btns .tl-btn--sm { min-height: 44px; }
 

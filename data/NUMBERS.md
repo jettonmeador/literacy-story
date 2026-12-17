@@ -26,4 +26,4 @@ Percentages are shown rounded to whole numbers on the page and to 1 decimal plac
 
 The Show table dialogs list every row for the places in that chart state. In step 5 the numbers depend on which countries a learner picks; they are read from the same CSV at run time.
 
-Numbers that are not data: axis ticks (0% to 100%, and 1850 as a year tick), “Step n of 5”, “up to 3 countries”, “adults (15+)”, “more than 20 years apart”, “in every 100”, “1 decimal place”, “CC BY 4.0”, the dataset’s update date (“12 May 2026”), centuries (“the 1800s”, “the 1900s”), and the count of countries and territories in the explore list, which is the number of distinct country names in the CSV.
+Numbers that are not data: axis ticks (0% to 100%, and 1850 as a year tick), “Step n of 5”, “up to 3 countries”, “adults (15+)”, “more than 20 years apart”, “in every 100”, “1 decimal place”, “CC BY 4.0”, the dataset’s update date (“12 May 2026”), centuries (“the 1800s”, “the 1900s”), the count of countries and territories in the explore list (the number of distinct country names in the CSV), and estimate counts in explore mode (“6 estimates, 1950 to 2021”), which count CSV rows.

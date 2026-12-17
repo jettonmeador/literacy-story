@@ -14,10 +14,10 @@
   /* ---------------- Motion ---------------- */
   const rootStyle = getComputedStyle(document.documentElement);
   function drawDuration() {
-    const base = parseFloat(rootStyle.getPropertyValue('--tl-duration-base')) || 0;
-    const steps = parseFloat(rootStyle.getPropertyValue('--story-draw-steps')) || 0;
+    // --tl-duration-draw is 0ms when someone asks for reduced motion.
+    const ms = parseFloat(rootStyle.getPropertyValue('--tl-duration-draw')) || 0;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    return reduce ? 0 : base * steps;
+    return reduce ? 0 : ms;
   }
 
   /* ---------------- Chart ---------------- */
@@ -245,11 +245,20 @@
     });
     if (!best) { hideTip(); return; }
     const cx = dims.x(best.d.year), cy = dims.y(best.d.value);
+    // Dots that sit almost on top of each other are listed together, so a tap can't pick the wrong one.
+    const group = hits.filter(h => Math.hypot(dims.x(h.d.year) - cx, dims.y(h.d.value) - cy) < 10)
+      .sort((a, b) => b.d.value - a.d.value).slice(0, 4);
     let ring = tipRing();
-    if (!ring) ring = el('circle', { class: 'c-tip-ring', r: 7 }, svg);
+    if (!ring) ring = el('circle', { class: 'c-tip-ring', r: group.length > 1 ? 11 : 7 }, svg);
+    ring.setAttribute('r', group.length > 1 ? 11 : 7);
     ring.setAttribute('cx', cx); ring.setAttribute('cy', cy);
-    tip.querySelector('.chart-tip__place').textContent = `${best.name}, ${best.d.year}`;
-    tip.querySelector('.chart-tip__value').textContent = `${L.pct1(best.d.value)} could read`;
+    tip.replaceChildren(...group.map(h => {
+      const row = document.createElement('span'); row.className = 'chart-tip__row';
+      const place = document.createElement('span'); place.className = 'chart-tip__place'; place.textContent = `${h.name}, ${h.d.year}`;
+      const value = document.createElement('span'); value.className = 'chart-tip__value'; value.textContent = `${L.pct1(h.d.value)} could read`;
+      row.append(place, value);
+      return row;
+    }));
     tip.hidden = false;
     const tw = tip.offsetWidth, th = tip.offsetHeight;
     const left = Math.max(0, Math.min(dims.w - tw, cx - tw / 2));
@@ -420,6 +429,15 @@
     .sort((a, b) => a.localeCompare(b, 'en'));
   const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+  // Plain-language coverage for a picked country, so sparse or old data is obvious.
+  function coverageNote(name) {
+    const s = seriesOf(name).filter(d => d.year >= X0);
+    const latest = s[s.length - 1];
+    const span = s.length === 1 ? `Only 1 estimate, from ${s[0].year}.` : `${s.length} estimates, ${s[0].year} to ${latest.year}.`;
+    const recentCut = last('World').year - 15;
+    return latest.year < recentCut ? `${span} No estimate since ${latest.year}.` : span;
+  }
+
   function metaFor(name) {
     const s = seriesOf(name).filter(d => d.year >= X0);
     return s.length === 1 ? `1 estimate, ${s[0].year}` : `${s.length} estimates, ${s[0].year}–${s[s.length - 1].year}`;
@@ -479,6 +497,8 @@
       row.className = 'picked__item' + (n === explore.highlight ? ' is-highlight' : '');
       const sw = document.createElement('span'); sw.className = 'picked__swatch'; sw.setAttribute('aria-hidden', 'true');
       const nm = document.createElement('span'); nm.className = 'picked__name'; nm.textContent = n;
+      const cov = document.createElement('span'); cov.className = 'picked__meta';
+      cov.textContent = coverageNote(n);
       const btns = document.createElement('span'); btns.className = 'picked__btns';
       const hb = document.createElement('button');
       hb.type = 'button'; hb.className = 'tl-btn tl-btn--quiet tl-btn--sm';
@@ -492,7 +512,7 @@
       rb.setAttribute('aria-label', `Remove ${n}`);
       rb.addEventListener('click', () => { removeCountry(n); search.focus(); });
       btns.append(hb, rb);
-      row.append(sw, nm, btns);
+      row.append(sw, nm, btns, cov);
       picked.appendChild(row);
     });
   }
