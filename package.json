@@ -5,9 +5,9 @@
   "description": "Two centuries of learning to read: an interactive data story by Tideline Learning Studio",
   "scripts": {
     "data": "node scripts/build-data.cjs",
-    "check": "node scripts/check.cjs index.html worksheet.html",
+    "check": "node scripts/check.cjs index.html worksheet.html answer-key.html",
     "audit": "node scripts/audit-numbers.cjs",
-    "test": "node scripts/check.cjs index.html worksheet.html && node scripts/audit-numbers.cjs"
+    "test": "node scripts/check.cjs index.html worksheet.html answer-key.html && node scripts/audit-numbers.cjs"
   },
   "devDependencies": {
     "playwright": "^1.49.0"

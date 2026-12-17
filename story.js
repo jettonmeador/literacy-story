@@ -56,7 +56,7 @@
       const t = el('text', { class: 'c-tick', x: m.left - 8, y: y(v), 'text-anchor': 'end', 'dominant-baseline': 'middle' }, g);
       t.textContent = v + '%';
     });
-    const years = phone ? [X0, 1900, 1950, X1] : [X0, 1850, 1900, 1950, X1];
+    const years = phone ? [X0, 1900, 1950, 2000] : [X0, 1850, 1900, 1950, 2000, X1];
     years.forEach((yr, i) => {
       const t = el('text', { class: 'c-tick', x: x(yr), y: y(0) + 18, 'text-anchor': i === 0 ? 'start' : i === years.length - 1 ? 'end' : 'middle' }, g);
       t.textContent = String(yr);
@@ -101,6 +101,11 @@
   // Direct labels in the right-hand column, nudged apart so they never overlap.
   function drawLabels(g, items) {
     const { x, y, m, pw, ph, phone } = dims;
+    // Series whose estimates stop well before the end get their label beside the last dot,
+    // so an old value can't be mistaken for a recent one.
+    const early = items.filter(it => it.end.year < X1 - 20);
+    items = items.filter(it => it.end.year >= X1 - 20);
+    drawInlineLabels(g, early);
     const colX = m.left + pw + 10;
     const maxChars = phone ? 10 : 15;
     const NAME_H = phone ? 15 : 17, VAL_H = phone ? 14 : 15, PAD = 6;
@@ -131,6 +136,22 @@
       });
       const v = el('tspan', { class: 'c-label__value', x: colX, dy: VAL_H }, t);
       v.textContent = pct(b.end.value) + ' in ' + b.end.year;
+    });
+  }
+
+  function drawInlineLabels(g, items) {
+    const { x, y, m } = dims;
+    const placed = [];
+    items.sort((a, b) => y(a.end.value) - y(b.end.value)).forEach(it => {
+      const px = x(it.end.year);
+      // Below-right of the dot, where a rising line leaves space; pushed down past earlier labels.
+      let ty = y(it.end.value) + 18;
+      placed.forEach(p => { if (Math.abs(p.x - px) < 120 && ty < p.y + 32) ty = p.y + 32; });
+      placed.push({ x: px, y: ty });
+      const t = el('text', { class: 'c-label c-label--' + it.role, x: px + 6, y: ty }, g);
+      const a = el('tspan', { class: 'c-label__name' }, t); a.textContent = it.name;
+      const b = el('tspan', { class: 'c-label__value', x: px + 6, dy: 14 }, t); b.textContent = pct(it.end.value) + ' in ' + it.end.year;
+      void m;
     });
   }
 
@@ -296,8 +317,8 @@
     },
     3: {
       state: () => ({ worldTo: last('World').year, labels: 'column',
-        annotations: [{ year: 1910, text: 'growth speeds up', pos: 'above-left' }, { year: 1950, text: 'new way of counting' }, { year: 1975, text: 'more than half' }] }),
-      summary: () => `The world line climbs from ${pct(W(1900).value)} in 1900 to ${pct(W(1940).value)} in 1940, dips to ${pct(W(1950).value)} in 1950 when the way of counting changes, then rises to ${pct(W(1975).value)} in 1975 and ${pct(last('World').value)} in ${last('World').year}.`,
+        annotations: [{ year: 1910, text: 'growth speeds up', pos: 'above-left' }, { year: 1950, text: 'measures change' }, { year: 1975, text: 'more than half' }] }),
+      summary: () => `The world line climbs from ${pct(W(1900).value)} in 1900 to ${pct(W(1940).value)} in 1940, dips to ${pct(W(1950).value)} in 1950, most likely because of changes in how literacy was measured, then rises to ${pct(W(1975).value)} in 1975 and ${pct(last('World').value)} in ${last('World').year}.`,
       table: () => ({ title: `World, ${X0} to ${last('World').year}`, names: ['World'] }),
     },
     4: {
@@ -565,6 +586,14 @@
     if (again) again.focus();
   });
   search.addEventListener('input', () => { buildList(); });
+  search.addEventListener('focus', () => {
+    if (!window.matchMedia('(max-width: 760px)').matches) return;
+    setTimeout(() => {
+      const fb = figure.getBoundingClientRect().bottom;
+      const top = search.getBoundingClientRect().top;
+      if (top < fb + 8 || top > window.innerHeight * 0.75) window.scrollBy(0, top - fb - 48);
+    }, 50);
+  });
   search.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown') { const b = list.querySelector('input:not(:disabled)'); if (b) { e.preventDefault(); b.focus(); } }
   });

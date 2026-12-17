@@ -133,6 +133,8 @@
 .c-leader { stroke: var(--tl-chart-grid); stroke-width: 1; }
 
 .c-label { font-family: var(--tl-font-body); font-size: var(--tl-text-sm); }
+/* A thin paper outline keeps labels readable where they cross a line. */
+.c-label, .c-annot { paint-order: stroke; stroke: var(--tl-bg); stroke-width: 4px; stroke-linejoin: round; }
 .c-label__name { font-weight: var(--tl-weight-semibold); }
 .c-label__value { font-size: var(--tl-text-xs); }
 .c-label--world { fill: var(--tl-chart-primary); }
@@ -256,31 +258,12 @@
 .teachers__inner > p { max-width: var(--tl-measure); }
 .teachers__list { padding-left: var(--tl-space-5); margin: 0; }
 .teachers__list li + li { margin-top: var(--tl-space-2); }
+.teachers__list--numbered li { padding-left: var(--tl-space-2); }
 .teachers__questions { padding-left: var(--tl-space-5); margin: 0; }
 .teachers__questions li { padding-left: var(--tl-space-2); }
 .teachers__questions li + li { margin-top: var(--tl-space-4); }
 .teachers__questions strong, .teachers__list strong { font-weight: var(--tl-weight-semibold); }
 .teachers__actions { margin-top: var(--tl-space-6); }
-.teachers__key {
-  margin-top: var(--tl-space-5);
-  border: var(--tl-border-hairline) solid var(--tl-border);
-  border-radius: var(--tl-radius-sm);
-  background: var(--tl-bg-raised);
-  padding: 0 var(--tl-space-5);
-}
-.teachers__key summary {
-  min-height: 48px;
-  display: flex; align-items: center;
-  cursor: pointer;
-  font-weight: var(--tl-weight-medium);
-  color: var(--tl-action);
-}
-.teachers__key summary:hover { color: var(--tl-action-hover); }
-.teachers__key summary:focus-visible { outline: var(--tl-focus-width) solid var(--tl-focus); outline-offset: var(--tl-focus-offset); }
-.teachers__key[open] { padding-bottom: var(--tl-space-5); }
-.teachers__key ol { padding-left: var(--tl-space-5); margin: var(--tl-space-2) 0 var(--tl-space-4); }
-.teachers__key li + li { margin-top: var(--tl-space-2); }
-
 /* ---------- About and footer ---------- */
 .about { border-top: var(--tl-border-hairline) solid var(--tl-border); background: var(--tl-bg-raised); }
 .about__inner { max-width: var(--tl-width-text); margin: 0 auto; padding: var(--tl-space-8) var(--tl-space-5); }
@@ -296,7 +279,7 @@
   .scrolly__figure {
     top: 0;
     z-index: 5;
-    height: 52vh;
+    height: 47vh;
     min-height: 17rem;
     max-height: none;
     margin: 0 calc(-1 * var(--tl-space-4));
@@ -305,7 +288,6 @@
     border-bottom: var(--tl-border-hairline) solid var(--tl-border);
   }
   .chart__caption { padding-top: var(--tl-space-1); font-size: var(--tl-text-xs); }
-  .chart__note { display: none; }
   .steps { position: relative; z-index: 1; padding-bottom: 20vh; }
   .step, .step:first-child { min-height: 64vh; align-items: flex-start; padding: var(--tl-space-5) 0; }
   .step--explore { min-height: 0; }
@@ -313,7 +295,6 @@
   .big-number { font-size: var(--tl-text-2xl); }
   .picker__list { max-height: 11rem; }
   .about__inner, .teachers__inner { padding: var(--tl-space-7) var(--tl-space-4); }
-  .teachers__key { padding: 0 var(--tl-space-4); }
   .table-dialog__head { padding: var(--tl-space-3) var(--tl-space-4); }
   .table-dialog__head .tl-h4 { font-size: var(--tl-text-md); }
   .table-dialog__body { padding: var(--tl-space-3) var(--tl-space-4) var(--tl-space-4); }
@@ -340,6 +321,8 @@
 .ws__boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--tl-space-4); margin-top: var(--tl-space-4); }
 .ws__box { border: var(--tl-border-hairline) solid var(--tl-border-control); border-radius: var(--tl-radius-sm); padding: var(--tl-space-3); background: var(--tl-bg-raised); }
 .ws__box-title { font-size: var(--tl-text-xs); font-weight: var(--tl-weight-semibold); letter-spacing: var(--tl-tracking-label); text-transform: uppercase; color: var(--tl-color-teal); }
+.ws__story-link { margin: var(--tl-space-2) 0 0; overflow-wrap: anywhere; }
+.ws__answers li { padding-left: var(--tl-space-2); }
 .ws__foot { margin-top: var(--tl-space-7); padding-top: var(--tl-space-4); border-top: var(--tl-border-hairline) solid var(--tl-border); }
 
 @media (max-width: 760px) {
@@ -361,5 +344,7 @@
   .ws__questions > li { margin-top: var(--tl-space-3); break-inside: avoid; }
   .ws__lines { height: var(--tl-space-6); }
   .ws__box { background: transparent; padding: var(--tl-space-2); }
-  .ws__foot { margin-top: var(--tl-space-5); }
+  .ws__story-link { margin: var(--tl-space-2) 0 0; overflow-wrap: anywhere; }
+.ws__answers li { padding-left: var(--tl-space-2); }
+.ws__foot { margin-top: var(--tl-space-5); }
 }

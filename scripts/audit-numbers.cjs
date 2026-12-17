@@ -58,13 +58,16 @@ const ALLOWED = new Set(['0', '25', '50', '75', '100', '1', '2', '3', '4', '5', 
   let bodyText = await page.evaluate(() => document.body.innerText);
   loose.push({ where: 'page text', text: bodyText });
 
-  // The worksheet: every number must also trace to the CSV.
-  await page.goto('file://' + path.join(root, 'worksheet.html'));
-  const wsSpans = await page.$$eval('[data-v],[data-y]', els => els.map(e => e.dataset.v || e.dataset.y));
-  wsSpans.forEach(k => add(k, 'worksheet'));
-  const wsText = await page.evaluate(() => document.body.innerText);
-  loose.push({ where: 'worksheet text', text: wsText });
-  bodyText += '\n' + wsText;
+  // The worksheet and answer key: every number must also trace to the CSV.
+  for (const [file, label] of [['worksheet.html', 'worksheet'], ['answer-key.html', 'answer key']]) {
+    await page.goto('file://' + path.join(root, file));
+    const spansHere = await page.$$eval('[data-v],[data-y]', els => els.map(e => e.dataset.v || e.dataset.y));
+    spansHere.forEach(k => add(k, label));
+    // The worksheet prints the story's own address, which is not data.
+    const text = (await page.evaluate(() => document.body.innerText)).replace(/\(file:[^)]*\)|\(https?:[^)]*\)/g, '');
+    loose.push({ where: label + ' text', text });
+    bodyText += '\n' + text;
+  }
   await browser.close();
 
   // Match loose numbers: "NN% in YYYY", "YYYY: NN%", "from NN% in YYYY".
@@ -102,7 +105,7 @@ const ALLOWED = new Set(['0', '25', '50', '75', '100', '1', '2', '3', '4', '5', 
     md += `| ${r.entity}, ${r.year}: ${Math.round(r.value)}% | ${r.line} | \`${r.raw}\` | ${[...shown.get(r.entity + '|' + r.year)].join(', ')} |\n`;
   });
   md += '\nThe Show table dialogs list every row for the places in that chart state. In step 5 the numbers depend on which countries a learner picks; they are read from the same CSV at run time.\n\n' +
-    'Numbers that are not data: axis ticks (0% to 100%, and 1850 as a year tick), “Step n of 5”, “up to 3 countries”, “adults (15+)”, “more than 20 years apart”, “in every 100”, “1 decimal place”, “CC BY 4.0”, the dataset’s update date (“12 May 2026”), centuries (“the 1800s”, “the 1900s”), the count of countries and territories in the explore list (the number of distinct country names in the CSV), and estimate counts in explore mode (“6 estimates, 1950 to 2021”), which count CSV rows.\n';
+    'Numbers that are not data: axis ticks (0% to 100%, and 1850 as a year tick), “Step n of 5”, “up to 3 countries”, “adults (15+)”, “more than 20 years apart”, “in every 100”, “1 decimal place”, “CC BY 4.0”, the dataset’s update date (“12 May 2026”), centuries and decades (“the 1800s”, “the 1960s”), the count of countries and territories in the explore list (the number of distinct country names in the CSV), and estimate counts in explore mode (“6 estimates, 1950 to 2021”), which count CSV rows.\n';
   console.log(md);
   if (process.argv.includes('--write')) fs.writeFileSync(path.join(root, 'data', 'NUMBERS.md'), md);
   if (problems.length) { console.log('PROBLEMS:\n' + problems.join('\n')); process.exit(1); }

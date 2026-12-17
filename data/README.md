@@ -25,8 +25,9 @@ The page reads one tidy file, `literacy.csv`, made by `node scripts/build-data.c
 ## Caveats worth sharing with learners
 
 - Historical figures are estimates, and there are none for the world between 1820 and 1870.
-- The world line dips from 42% in 1940 to 36% in 1950. OWID notes that early estimates often accepted minimal skills such as signing a marriage register, while the 1950 figure comes from UNESCO's first worldwide assessment, based mostly on censuses. The dip mostly reflects that change in measurement.
-- UNESCO reported 1950 figures as ranges; OWID uses the midpoint of each range.
+- The world line dips from 42% in 1940 to 36% in 1950. OWID's notes say the world estimates up to 1970 come from the OECD's *How Was Life?* report, that definitions of literacy and population coverage changed over time, and that early measures often accepted minimal skills such as signing a marriage register. The dip is very unlikely to be a real fall; it's best read as a sign of how hard literacy is to measure.
+- The world line has no estimates between 1960 and 1975, and the source changes from OECD estimates to the UNESCO Institute for Statistics around 1970. Part of the steep climb across those years may come from that change.
+- UNESCO reported many country figures for around 1950 as ranges; OWID uses the midpoint of each range, so don't rank countries on 1950 values.
 - Many recent figures are self-reported. Small year-to-year changes, like India's 82% in 2023 and 78% in 2024, shouldn't be over-read.
 - Many high-income countries stopped tracking literacy once it was near universal, so their series end early (Italy's ends in 2019, the United States' in 1950).
 
